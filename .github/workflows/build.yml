@@ -9,7 +9,10 @@ on:
       - "profile.yaml"
       - "portfolio.yaml"
       - "scripts/build.py"
+      - "scripts/update_notes.py"
       - ".github/workflows/build.yml"
+  schedule:
+    - cron: "17 21 * * *"  # 毎日 6:17（日本時間）に note の新着を反映
   workflow_dispatch:
 
 permissions:
@@ -26,6 +29,9 @@ jobs:
           python-version: "3.12"
 
       - run: pip install pyyaml
+
+      - name: noteの新着記事を取得
+        run: python3 scripts/update_notes.py
 
       - name: 生成
         run: python3 scripts/build.py
@@ -58,6 +64,6 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md docs out
-          git diff --cached --quiet || git commit -m "自動生成: profile.yaml の変更を反映"
+          git add README.md docs out notes.json
+          git diff --cached --quiet || git commit -m "自動生成: プロフィールとnoteの新着を反映"
           git push

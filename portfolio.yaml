@@ -264,6 +264,7 @@ cases:
     result: 伝統産業の持続可能性と事業モデルの見直し論点を整理
 
   - id: sme-startup-plan
+    added: "2026-12-27"
     category: 中小企業
     related_service: "中小企業の経営改善計画・数値計画の策定と実行支援"
     title: 創業の事業計画づくりの伴走
@@ -357,6 +358,7 @@ cases:
     result: 双方の意思決定の作法の違いを踏まえた提案ストーリーを整理。次年度実証設計への接続
 
   - id: resilience-subcommittee
+    added: "2026-12-27"
     category: 大企業・自治体
     related_service: "大企業と自治体をつなぐ共創・実証のコーディネート"
     title: 防災・レジリエンスをテーマにした分科会の運営支援
@@ -367,6 +369,7 @@ cases:
     value: 立場の異なる参加者が、共通の論点で話し合える場をつくる
 
   - id: data-course-pr
+    added: "2026-12-27"
     category: 大企業・自治体
     related_service: "大企業と自治体をつなぐ共創・実証のコーディネート"
     title: データ連携を学ぶ社会人向け講座の広報支援
@@ -458,6 +461,7 @@ cases:
     result: 商店街の来街促進イベントを企画運営。地域の魅力発信と関係者の巻き込みを実現
 
   - id: area-diagnosis-program
+    added: "2026-12-27"
     category: NPO・地域活動
     related_service: "地域診断・産地／商店街の面的支援"
     title: 中小企業診断士による地域診断の企画・運営
@@ -468,6 +472,7 @@ cases:
     value: 診断士の実践の場と、地域が次の一手を考える材料を同時につくる
 
   - id: disaster-lifeline-view
+    added: "2026-12-27"
     category: NPO・地域活動
     related_service: "NPO・地域活動向けの支援"
     title: 災害時のライフライン情報の可視化
@@ -478,6 +483,7 @@ cases:
     value: 散らばった情報を一つにまとめ、状況の変化をつかみやすくする
 
   - id: contest-judge
+    added: "2026-12-27"
     category: NPO・地域活動
     related_service: "NPO・地域活動向けの支援"
     title: 政策提案・地域課題解決コンテストの審査
@@ -540,6 +546,7 @@ cases:
     result: 地域の技術者・事業者にデジタル・まちづくりの実務知識を伝達
 
   - id: lecture-business-accounting
+    added: "2026-12-27"
     category: 研修・講演
     related_service: "研修・講演・ワークショップの設計と登壇"
     title: 事業会計の講義
@@ -550,6 +557,7 @@ cases:
     value: 経営の数字を、これから地域で働く学生が自分で読めるようにする
 
   - id: training-shokokai-2026
+    added: "2026-12-27"
     category: 研修・講演
     related_service: "研修・講演・ワークショップの設計と登壇"
     title: 商工団体・商工会員向けの研修と生成AI講習会

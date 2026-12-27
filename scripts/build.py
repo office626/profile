@@ -246,6 +246,11 @@ footer { padding: 40px 0 96px; font-family: var(--mono); font-size: 11.5px; colo
 .reason p { margin: 0; font-size: 13.5px; color: var(--ink-soft); }
 
 /* --- 代表実績 --- */
+.note-card { display: block; color: inherit; text-decoration: none; }
+.note-card img { display: block; width: 100%; aspect-ratio: 1.91; object-fit: cover; border-radius: 4px; }
+.note-card span { display: block; margin-top: 8px; font-size: 13px; color: var(--ink-soft); }
+.note-card b { display: block; font-size: 15px; line-height: 1.6; }
+.note-card:hover b { text-decoration: underline; }
 .case-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
 .case-card { background: var(--panel); border: 1px solid var(--rule);
   border-left: 3px solid var(--accent); padding: 20px 22px; }
@@ -679,12 +684,15 @@ def case_tags(c):
     return tags
 
 
-def build_case_cards_html(portfolio, only_featured=False, limit=None):
+def build_case_cards_html(portfolio, only_featured=False, limit=None, only_recent=False):
     e = html.escape
     cases = portfolio.get("cases", [])
     if only_featured:
         picked = [c for c in cases if c.get("featured")]
         cases = picked or cases
+    if only_recent:
+        # added（掲載日）のある事例を新しい順に。同じ日のものは記載順
+        cases = sorted((c for c in cases if c.get("added")), key=lambda c: str(c["added"]), reverse=True)
     if limit:
         cases = cases[:limit]
     out = ""
@@ -787,6 +795,16 @@ def build_html(d, portfolio):
         for p in d.get("publications", [])
     ) + "</ul>"
 
+    recent_notes = ""
+    notes_file = os.path.join(ROOT, "notes.json")
+    if os.path.exists(notes_file):
+        recent_notes = "".join(
+            f'<a class="note-card" href="{e(n["url"])}">'
+            + (f'<img src="{e(n["image"])}" alt="" loading="lazy">' if n.get("image") else "")
+            + f'<span>{e(n["date"].replace("-", "."))}</span><b>{e(n["title"])}</b></a>'
+            for n in json.load(open(notes_file, encoding="utf-8"))
+        )
+
     notes = "<ul class='plainlist pub-list'>" + "".join(
         f'<li><a href="{e(n["url"])}">{e(n["title"])}</a>'
         f'{" — " + e(n["theme"]) if n.get("theme") else ""}</li>'
@@ -886,6 +904,8 @@ def build_html(d, portfolio):
     <h2>代表的な実績</h2>
     <p class="lead">ご発注の参考になる事例を抜粋しています。守秘義務のある案件は、依頼者・地域を特定できない形に整理しています。</p>
     <div class="case-grid">{build_case_cards_html(portfolio, only_featured=True, limit=10)}</div>
+    <h3 style="margin-top:36px">最近の実績</h3>
+    <div class="case-grid" style="margin-top:14px">{build_case_cards_html(portfolio, only_recent=True, limit=8)}</div>
     <p style="margin-top:22px"><a href="portfolio.html">全実績を見る →</a></p>
   </section>
 
@@ -910,6 +930,8 @@ def build_html(d, portfolio):
 
   <section id="media">
     <h2>メディア・執筆</h2>
+    <h3>新しい記事（note）</h3>
+    <div class="case-grid" style="margin:14px 0 28px">{recent_notes}</div>
     <h3>代表的な記事（note）</h3>
     {notes}
     {media_block}

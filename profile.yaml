@@ -726,6 +726,7 @@ credentials:
         url: "https://www.kinzai.or.jp/kentei/2e3.html"
       - label: "一般財団法人全日本情報学習振興協会認定　個人情報保護士"
         url: "https://www.joho-gakushu.or.jp/piip/"
+      - label: "AXエバンジェリスト認定"
       - label: "GX検定 ベーシック"
         url: "https://green-transformation.jp/gx_certification/basic/"
       - label: "ファイナンシャル・プランニング技能士 3級（日本FP協会）"
@@ -759,6 +760,7 @@ credentials:
     items:
       - label: "国内旅行業務取扱管理者"
         url: "https://www.mlit.go.jp/kotsu/kokukyokanri_singai/kanko/ryokogyo.html"
+      - label: "千葉マイスター認定（第1期）"
       - label: "第二級海技士（小型船舶）"
         url: "https://www.kaiho.mlit.go.jp/"
       - label: "普通自動車第一種運転免許（MT）"
