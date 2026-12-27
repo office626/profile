@@ -702,6 +702,9 @@ affiliations:
   - since: "2026年1月〜"
     name: "エフエム会津 パーソナリティ（毎週水曜 11:00–13:00「ひるキュン！パレット」）"
     layers: [jinzai]
+  - since: "現任"
+    name: "「シビックパワーバトル」事務局（シビックパワーアライアンス実行委員会）"
+    layers: [jichi]
   - since: "2025年12月〜"
     name: "株式会社子ラボ屋 代表取締役"
     layers: [chusho]
