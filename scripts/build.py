@@ -700,6 +700,8 @@ def build_case_cards_html(portfolio, only_featured=False, limit=None):
             rows += f'<dt>成果物</dt><dd>{e(c["deliverables"])}</dd>'
         if c.get("result"):
             rows += f'<dt>実施成果</dt><dd>{e(c["result"])}</dd>'
+        if c.get("value"):
+            rows += f'<dt>提供価値</dt><dd>{e(c["value"])}</dd>'
         if c.get("outcome_after"):
             rows += f'<dt>その後</dt><dd>{e(c["outcome_after"])}</dd>'
         if c.get("period"):

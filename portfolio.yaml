@@ -3,7 +3,7 @@
 # 顧客名・個人名・特定の自治体名・社名は記載しません。
 
 meta:
-  updated: "2026-08-29"
+  updated: "2026-12-27"
   title: "実績・ポートフォリオ"
   intro: |
     2012年から2026年時点で262件の活動記録をもとに、守秘義務のある案件は業種・規模・期間・関与内容・成果の5点に整理して掲載しています。
@@ -263,6 +263,16 @@ cases:
     scope: オンライン面談による経営状況の把握、改善の方向性の整理
     result: 伝統産業の持続可能性と事業モデルの見直し論点を整理
 
+  - id: sme-startup-plan
+    category: 中小企業
+    related_service: "中小企業の経営改善計画・数値計画の策定と実行支援"
+    title: 創業の事業計画づくりの伴走
+    client: これから創業する地域の事業者
+    role: 専門家派遣／中小企業診断士
+    period: "2026年"
+    scope: 事業計画書の整理、収支計画と資金繰り表の作成、金融機関との面談に向けた準備
+    value: 思いを数字と言葉に置き換え、金融機関に説明できる計画に整える
+
   - id: sme-retail-liquor-union
     category: 中小企業
     related_service: "中小企業の経営改善計画・数値計画の策定と実行支援"
@@ -343,8 +353,28 @@ cases:
     client: 大手建設・インフラ関連企業と地方観光都市
     role: 地域連携アドバイザー
     period: "2025年〜"
-    scope: 調査計画の策定、企業と自治体の双方の論点整理、ワークショップ設計、実証に向けた論点の言語化
+    scope: インフラ維持管理・防災分野の動向調査と報告書の作成、企業と自治体の双方の論点整理、ワークショップ設計、実証に向けた論点の言語化
     result: 双方の意思決定の作法の違いを踏まえた提案ストーリーを整理。次年度実証設計への接続
+
+  - id: resilience-subcommittee
+    category: 大企業・自治体
+    related_service: "大企業と自治体をつなぐ共創・実証のコーディネート"
+    title: 防災・レジリエンスをテーマにした分科会の運営支援
+    client: 企業・自治体などが参加する業界団体
+    role: 運営支援
+    period: "2026年"
+    scope: 防災・レジリエンス分野の分科会の企画と運営
+    value: 立場の異なる参加者が、共通の論点で話し合える場をつくる
+
+  - id: data-course-pr
+    category: 大企業・自治体
+    related_service: "大企業と自治体をつなぐ共創・実証のコーディネート"
+    title: データ連携を学ぶ社会人向け講座の広報支援
+    client: 大学の研究室
+    role: 広報の企画・取材
+    period: "2026年"
+    scope: 講座の紹介サイトの立ち上げ、講義の取材、関係者インタビューと紹介記事の作成
+    value: 専門的な内容を、受講を考える人に伝わることばに置き換える
 
   - id: smartcity-industry-event
     category: 大企業・自治体
@@ -410,11 +440,11 @@ cases:
   - id: udc-regional-hub
     category: NPO・地域活動
     related_service: "NPO・地域活動向けの支援"
-    title: アーバンデータチャレンジ（地域拠点）
+    title: オープンデータ活用コンテストの地域拠点運営
     client: 地域のシビックテック団体連携
     role: 拠点運営・企画
-    period: "2025年"
-    scope: キックオフ、中間シンポジウムの企画・運営
+    period: "2025〜2026年"
+    scope: キックオフ、中間シンポジウムの企画・運営、大学と連携した学生向け説明会の企画
     result: 地域のオープンデータ活用チャレンジの拠点として活動を推進
 
   - id: shopping-street-historic
@@ -426,6 +456,36 @@ cases:
     period: "2013–2016年"
     scope: 商店街イベントの企画・運営、インバウンド交流会、理事会・青年部への説明、来街者調査
     result: 商店街の来街促進イベントを企画運営。地域の魅力発信と関係者の巻き込みを実現
+
+  - id: area-diagnosis-program
+    category: NPO・地域活動
+    related_service: "地域診断・産地／商店街の面的支援"
+    title: 中小企業診断士による地域診断の企画・運営
+    client: 中小企業診断士のチームと地域の事業者
+    role: 企画・運営／診断チームの伴走
+    period: "2026年"
+    scope: 複数の班による現地調査と事業者ヒアリングの設計、報告書のとりまとめに向けた助言
+    value: 診断士の実践の場と、地域が次の一手を考える材料を同時につくる
+
+  - id: disaster-lifeline-view
+    category: NPO・地域活動
+    related_service: "NPO・地域活動向けの支援"
+    title: 災害時のライフライン情報の可視化
+    client: 市民団体・防災に関わる企業
+    role: 企画・ツールの試作
+    period: "2026年"
+    scope: 停電・断水・ガスの公開情報を定期的に集め、時間の流れで見られるツールの試作と紹介
+    value: 散らばった情報を一つにまとめ、状況の変化をつかみやすくする
+
+  - id: contest-judge
+    category: NPO・地域活動
+    related_service: "NPO・地域活動向けの支援"
+    title: 政策提案・地域課題解決コンテストの審査
+    client: 全国規模のコンテスト、学生ハッカソンなど
+    role: 審査員・実行委員
+    period: "2026年"
+    scope: 応募作品や取り組みの評価、審査結果のとりまとめ
+    value: 政策と現場の両方の視点から、提案の実現性と地域への効果を見る
 
   - id: innovation-recovery-program
     category: NPO・地域活動
@@ -442,8 +502,8 @@ cases:
     related_service: "NPO・地域活動向けの支援"
     title: 地域イノベーションプログラムのメンタリング
     client: 県のイノベーション支援プログラム
-    role: メンター
-    period: "2025年"
+    role: メンター／共創型アドバイザー
+    period: "2025〜2026年"
     scope: ビジネスデザインセッション、中間発表のファシリテーション
     result: 起業・事業化を目指す参加者のビジネスモデル整理と発表支援
 
@@ -478,6 +538,26 @@ cases:
     period: "2025年"
     scope: 複数回にわたる講義（第4回〜第8回など）
     result: 地域の技術者・事業者にデジタル・まちづくりの実務知識を伝達
+
+  - id: lecture-business-accounting
+    category: 研修・講演
+    related_service: "研修・講演・ワークショップの設計と登壇"
+    title: 事業会計の講義
+    client: 地域の公的な職業教育機関
+    role: 講師
+    period: "2026年"
+    scope: 事業会計の講義、理解度を確かめる演習と解説
+    value: 経営の数字を、これから地域で働く学生が自分で読めるようにする
+
+  - id: training-shokokai-2026
+    category: 研修・講演
+    related_service: "研修・講演・ワークショップの設計と登壇"
+    title: 商工団体・商工会員向けの研修と生成AI講習会
+    client: 商工団体・中小企業団体・商工会
+    role: 講師
+    period: "2026年10〜11月"
+    scope: 商工団体の職員向け研修、中小企業団体向けの講義、商工会の会員・女性部向けの生成AI講習会
+    value: 専門用語をかみくだき、参加者が自分の仕事で試せるところまで伴走する
 
   - id: lecture-city-promotion
     category: 研修・講演
