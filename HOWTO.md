@@ -3,7 +3,8 @@
 ## いちばん大事なこと
 
 **編集するのは `profile.yaml` だけです。**
-README.md も docs/index.html も、すべてそこから自動生成されます。
+README.md も docs/menu.html（/profile/menu）も、そこから自動生成されます。
+例外はトップページの docs/index.html と料金の docs/price.html で、この2つは直接編集します。
 生成物を手で直しても、次回のビルドで消えます。
 
 ---
@@ -19,6 +20,7 @@ README.md も docs/index.html も、すべてそこから自動生成されま�
 終わると2つのURLが表示されます。
 
 - `https://office626.github.io/profile/` … お客様に送るのはこちら（読みやすいページ）
+- `https://office626.github.io/profile/menu` … サービスメニューと実績の詳しいページ
 - `https://github.com/office626/profile` … テキストで見たい方向け
 
 ---

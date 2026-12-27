@@ -842,7 +842,7 @@ def build_html(d, portfolio):
 <meta property="og:type" content="website">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
-<meta property="og:url" content="{e(site_url)}">
+<meta property="og:url" content="{e(site_url)}menu">
 {f'<meta property="og:image" content="{e(og_image_url)}">' if og_image else ''}
 <meta name="twitter:card" content="summary_large_image">
 <style>{shared_css()}</style>
@@ -986,8 +986,8 @@ def build_portfolio_html(portfolio, profile):
 <body>
 <div class="wrap">
   <nav class="topnav">
-    <a href="index.html">← プロフィールに戻る</a>
-    <a href="index.html#menu">サンプルメニュー</a>
+    <a href="menu.html">← プロフィールに戻る</a>
+    <a href="menu.html#menu">サンプルメニュー</a>
     <a href="#contact">お仕事のご相談</a>
   </nav>
   <header class="hero">
@@ -995,7 +995,7 @@ def build_portfolio_html(portfolio, profile):
     <h1 style="font-size:clamp(30px,6vw,44px)">実績・ポートフォリオ</h1>
     <p class="sub">{e(meta.get('intro','').strip())}</p>
     <div class="cta-row">
-      <a class="btn ghost" href="index.html#menu">相談できるメニューを見る</a>
+      <a class="btn ghost" href="menu.html#menu">相談できるメニューを見る</a>
     </div>
   </header>
   <section id="cases">
@@ -1029,6 +1029,7 @@ def build_readme(d, portfolio):
     a(f"{b['organization_note']}")
     a("")
     a(f"📄 **公開ページ:** https://{meta.get('github_user')}.github.io/{meta.get('repo_name')}/")
+    a(f"📋 **サービスメニュー:** https://{meta.get('github_user')}.github.io/{meta.get('repo_name')}/menu")
     a(f"📁 **ポートフォリオ:** https://{meta.get('github_user')}.github.io/{meta.get('repo_name')}/portfolio.html")
     a("")
     a("---")
@@ -1170,11 +1171,8 @@ def main():
     portfolio = load_portfolio()
 
     write("README.md", build_readme(d, portfolio))
-    page = build_html(d, portfolio)
-    write("docs/index.html", page)
-    # 同じ内容を /profile/menu でも表示する（GitHub Pages は menu.html を /menu で返す）
-    top = f"https://{d['meta'].get('github_user', '')}.github.io/{d['meta'].get('repo_name', 'profile')}/"
-    write("docs/menu.html", page.replace(f'content="{top}"', f'content="{top}menu"'))
+    # docs/index.html（トップページ）は手で編集するページなので、ここでは書き出さない
+    write("docs/menu.html", build_html(d, portfolio))
     write("docs/portfolio.html", build_portfolio_html(portfolio, d))
     write("out/profile-full.md", build_full_md(d))
     for k, name in (("short", "intro-short"), ("medium", "intro-medium"), ("long", "intro-long")):

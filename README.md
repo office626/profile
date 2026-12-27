@@ -6,6 +6,7 @@
 認定経営革新等支援機関
 
 📄 **公開ページ:** https://office626.github.io/profile/
+📋 **サービスメニュー:** https://office626.github.io/profile/menu
 📁 **ポートフォリオ:** https://office626.github.io/profile/portfolio.html
 
 ---
