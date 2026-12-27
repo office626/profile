@@ -1170,7 +1170,11 @@ def main():
     portfolio = load_portfolio()
 
     write("README.md", build_readme(d, portfolio))
-    write("docs/index.html", build_html(d, portfolio))
+    page = build_html(d, portfolio)
+    write("docs/index.html", page)
+    # 同じ内容を /profile/menu でも表示する（GitHub Pages は menu.html を /menu で返す）
+    top = f"https://{d['meta'].get('github_user', '')}.github.io/{d['meta'].get('repo_name', 'profile')}/"
+    write("docs/menu.html", page.replace(f'content="{top}"', f'content="{top}menu"'))
     write("docs/portfolio.html", build_portfolio_html(portfolio, d))
     write("out/profile-full.md", build_full_md(d))
     for k, name in (("short", "intro-short"), ("medium", "intro-medium"), ("long", "intro-long")):
