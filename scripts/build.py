@@ -29,6 +29,12 @@ PROFILE_SRC = os.path.join(ROOT, "profile.yaml")
 PORTFOLIO_SRC = os.path.join(ROOT, "portfolio.yaml")
 
 
+def site_url_of(meta):
+    """公開ページの住所（末尾は /）。profile.yaml の meta.site_url で決まる。"""
+    url = meta.get("site_url") or f"https://{meta.get('github_user', '')}.github.io/{meta.get('repo_name', 'profile')}/"
+    return url.rstrip("/") + "/"
+
+
 def load_yaml(path):
     with open(path, encoding="utf-8") as f:
         return yaml.safe_load(f)
@@ -857,7 +863,7 @@ def build_html(d, portfolio):
     seo = d.get("seo", {})
     title = seo.get("title") or f"{b['name_ja']}｜{b['organization']}"
     desc = seo.get("description") or d["tagline"]
-    site_url = f"https://{meta.get('github_user','')}.github.io/{meta.get('repo_name','profile')}/"
+    site_url = site_url_of(meta)
     og_image = seo.get("og_image") or b.get("photo", "")
     og_image_url = og_image if og_image.startswith("http") else site_url + og_image
 
@@ -1062,9 +1068,9 @@ def build_readme(d, portfolio):
     a(f"**{b['organization']}**　{b['title']}")
     a(f"{b['organization_note']}")
     a("")
-    a(f"📄 **公開ページ:** https://{meta.get('github_user')}.github.io/{meta.get('repo_name')}/")
-    a(f"📋 **サービスメニュー:** https://{meta.get('github_user')}.github.io/{meta.get('repo_name')}/menu")
-    a(f"📁 **ポートフォリオ:** https://{meta.get('github_user')}.github.io/{meta.get('repo_name')}/portfolio.html")
+    a(f"📄 **公開ページ:** {site_url_of(meta)}")
+    a(f"📋 **サービスメニュー:** {site_url_of(meta)}menu")
+    a(f"📁 **ポートフォリオ:** {site_url_of(meta)}portfolio.html")
     a("")
     a("---")
     a("")

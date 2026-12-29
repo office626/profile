@@ -3,6 +3,7 @@
     "updated": "2026-12-27",
     "github_user": "office626",
     "repo_name": "profile",
+    "site_url": "https://office626.com/",
     "availability": "2026年10月以降、新規の伴走支援に対応可能です（研修・講演は随時相談可）"
   },
   "layers": {
@@ -34,7 +35,7 @@
     "organization": "まちとしごととくらしの研究所",
     "organization_note": "認定経営革新等支援機関",
     "title": "所長 ／ 主任研究員",
-    "website": "https://www.office626.com/",
+    "website": "https://office626.com/",
     "hometown": "長野県小諸市 出身",
     "base": "福島県会津若松市と千葉県流山市の二拠点居住",
     "photo": "assets/portrait.jpg"
@@ -1134,8 +1135,7 @@
           "url": "https://www.pref.chiba.lg.jp/chojusangyo/dx/index.html"
         },
         {
-          "label": "千葉県流山市との連携による自治会活動改善活動「自治ラボ」運営",
-          "url": "https://www.office626.com/"
+          "label": "千葉県流山市との連携による自治会活動改善活動「自治ラボ」運営"
         }
       ]
     },
@@ -1317,7 +1317,7 @@
   "contacts": [
     {
       "label": "Web",
-      "value": "https://www.office626.com/",
+      "value": "https://office626.com/",
       "public": true,
       "link": true
     },

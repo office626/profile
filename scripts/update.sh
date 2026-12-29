@@ -69,5 +69,5 @@ import yaml
 m = yaml.safe_load(open("profile.yaml", encoding="utf-8"))["meta"]
 u, r = m.get("github_user"), m.get("repo_name")
 print(f"   リポジトリ : https://github.com/{u}/{r}")
-print(f"   公開ページ : https://{u}.github.io/{r}/")
+print(f"   公開ページ : {m.get('site_url') or f'https://{u}.github.io/{r}/'}")
 PY

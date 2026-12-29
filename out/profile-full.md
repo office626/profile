@@ -15,7 +15,7 @@
 2025年10月に「まちとしごととくらしの研究所」を設立。2026年2月に経営革新等支援機関の認定を受け、
 福島県会津若松市と千葉県流山市の二拠点から、自治体・中小企業・地域活動の支援を行っている。
 
-- Web：https://www.office626.com/
+- Web：https://office626.com/
 - note：https://note.com/office626
 - Spotify：https://open.spotify.com/show/3BgfnR4LDB2UuyMtOLALk3
 - Facebook：https://www.facebook.com/tutti666

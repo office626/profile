@@ -5,9 +5,9 @@
 **まちとしごととくらしの研究所**　所長 ／ 主任研究員
 認定経営革新等支援機関
 
-📄 **公開ページ:** https://office626.github.io/profile/
-📋 **サービスメニュー:** https://office626.github.io/profile/menu
-📁 **ポートフォリオ:** https://office626.github.io/profile/portfolio.html
+📄 **公開ページ:** https://office626.com/
+📋 **サービスメニュー:** https://office626.com/menu
+📁 **ポートフォリオ:** https://office626.com/portfolio.html
 
 ---
 
@@ -176,7 +176,7 @@
 
 ## 連絡先
 
-- **Web**　<https://www.office626.com/>
+- **Web**　<https://office626.com/>
 - **note**　<https://note.com/office626>
 - **Spotify**　<https://open.spotify.com/show/3BgfnR4LDB2UuyMtOLALk3>
 - **Facebook**　<https://www.facebook.com/tutti666>
