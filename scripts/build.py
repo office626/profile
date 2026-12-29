@@ -16,8 +16,13 @@ except ImportError:
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # アクセス解析（Google アナリティクス）。docs/index.html と docs/price.html には同じものを直接書いてある
-GA_TAG = """<script async src="https://www.googletagmanager.com/gtag/js?id=G-RDZX50SYTE"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-RDZX50SYTE');</script>
+GA_TAG = """<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=G-RDZX50SYTE"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 """
 GA_NOTE = '''<p style="margin-top:12px;line-height:1.8">このサイトでは、利用状況を知るためにGoogleアナリティクスを使っています。Cookieを通じて、閲覧したページなどの情報が、お名前などの分からない形でGoogleに送られます。<a href="https://policies.google.com/technologies/partner-sites?hl=ja">Googleによるデータの扱い</a></p>'''
 PROFILE_SRC = os.path.join(ROOT, "profile.yaml")
