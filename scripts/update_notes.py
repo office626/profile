@@ -44,7 +44,7 @@ def render(notes):
     for n in notes:
         y, m, d = (int(v) for v in n["date"].split("-"))
         img = f'<img src="{e(n["image"])}" alt="" loading="lazy" width="800" height="418">' if n["image"] else "<i></i>"
-        out += f'<li><a href="{e(n["url"])}">{img}<span>{y}年{m}月{d}日</span><b>{e(n["title"])}</b></a></li>\n'
+        out += f'<li><a href="{e(n["url"])}" target="_blank" rel="noopener">{img}<span>{y}年{m}月{d}日</span><b>{e(n["title"])}</b></a></li>\n'
     return out
 
 

@@ -4,6 +4,7 @@
 
 import json
 import os
+import re
 import sys
 import datetime
 import html
@@ -67,6 +68,11 @@ def public_contacts(d):
 def layer_labels(d, keys):
     L = d.get("layers", {})
     return [L[k]["label"] for k in (keys or []) if k in L]
+
+
+def note_new_tab(text):
+    """note.com へのリンクを別のタブ（ウィンドウ）で開くようにする。"""
+    return re.sub(r'(<a [^>]*href="https://note\.com/[^"]*")(?![^>]*target=)', r'\1 target="_blank" rel="noopener"', text)
 
 
 def write(path, text):
@@ -1212,8 +1218,8 @@ def main():
 
     write("README.md", build_readme(d, portfolio))
     # docs/index.html（トップページ）は手で編集するページなので、ここでは書き出さない
-    write("docs/menu.html", build_html(d, portfolio))
-    write("docs/portfolio.html", build_portfolio_html(portfolio, d))
+    write("docs/menu.html", note_new_tab(build_html(d, portfolio)))
+    write("docs/portfolio.html", note_new_tab(build_portfolio_html(portfolio, d)))
     write("out/profile-full.md", build_full_md(d))
     for k, name in (("short", "intro-short"), ("medium", "intro-medium"), ("long", "intro-long")):
         write(f"out/{name}.txt", d["intros"][k].strip() + "\n")
