@@ -14,6 +14,12 @@ except ImportError:
     sys.exit("PyYAML が必要です: pip install pyyaml")
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+# アクセス解析（Google アナリティクス）。docs/index.html と docs/price.html には同じものを直接書いてある
+GA_TAG = """<script async src="https://www.googletagmanager.com/gtag/js?id=G-RDZX50SYTE"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-RDZX50SYTE');</script>
+"""
+GA_NOTE = '''<p style="margin-top:12px;line-height:1.8">このサイトでは、利用状況を知るためにGoogleアナリティクスを使っています。Cookieを通じて、閲覧したページなどの情報が、お名前などの分からない形でGoogleに送られます。<a href="https://policies.google.com/technologies/partner-sites?hl=ja">Googleによるデータの扱い</a></p>'''
 PROFILE_SRC = os.path.join(ROOT, "profile.yaml")
 PORTFOLIO_SRC = os.path.join(ROOT, "portfolio.yaml")
 
@@ -854,7 +860,7 @@ def build_html(d, portfolio):
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+{GA_TAG}<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <meta property="og:type" content="website">
@@ -956,6 +962,7 @@ def build_html(d, portfolio):
 
   <footer>LAST UPDATED {e(str(meta.get('updated')))} ｜
     <a href="https://github.com/{e(meta.get('github_user',''))}/{e(meta.get('repo_name','profile'))}">Source</a>
+    {GA_NOTE}
   </footer>
 </div>
 <a class="btn sticky-cta" href="#contact">仕事について相談する</a>
@@ -997,7 +1004,7 @@ def build_portfolio_html(portfolio, profile):
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+{GA_TAG}<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <meta property="og:type" content="article">
@@ -1029,7 +1036,7 @@ def build_portfolio_html(portfolio, profile):
     <p class="lead">事例の詳細や、類似案件のご相談を承ります。まだ依頼内容が決まっていない段階でも構いません。</p>
     {build_contact_form(profile, prefix="pf-")}
   </section>
-  <footer>LAST UPDATED {e(str(meta.get('updated', pm.get('updated'))))}</footer>
+  <footer>LAST UPDATED {e(str(meta.get('updated', pm.get('updated'))))}{GA_NOTE}</footer>
 </div>
 <a class="btn sticky-cta" href="#contact">仕事について相談する</a>
 <script>{FILTER_JS}</script>
