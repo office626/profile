@@ -6,7 +6,7 @@
 認定経営革新等支援機関
 
 📄 **公開ページ:** https://office626.com/
-📋 **サービスメニュー:** https://office626.com/menu
+📋 **メニューと料金の目安:** https://office626.com/price.html
 📁 **ポートフォリオ:** https://office626.com/portfolio.html
 
 ---

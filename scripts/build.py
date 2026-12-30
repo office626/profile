@@ -868,13 +868,22 @@ def build_price_html(d, portfolio):
         sel += (f'<div><label for="s{i}">{e(s["name"])}</label><select id="s{i}" data-q="{e(s["name"])}">'
                 f'<option value="">選択してください</option>{o}</select></div>')
     steps = "".join(f'<li><b>{e(s["label"])}</b><span>{e(s["body"])}</span></li>' for s in d["order_flow"]["steps"])
+    fe, npo, of, oc = d["free_entry"], d.get("npo_offering", {}), d["order_flow"], d["order_conditions"]
+    free = "".join(
+        f'<article class="cd"><h3><a href="{e(i["url"])}" target="_blank" rel="noopener">{e(i["title"])}</a></h3><p>{e(i["body"])}</p></article>'
+        for i in fe["items"])
+    conds = "".join(f'<div><dt>{e(r["item"])}</dt><dd>{e(r["value"])}</dd></div>' for r in oc["rows"])
     need = "<i>必須</i>"
     return f"""<section class="band" id="menu"><div class="in"><h2>メニューと料金の目安</h2><p class="lead">{e(sm.get("price_note", ""))}複数の組み合わせや、より小さなご相談にも対応します。</p>
 <div class="fb" role="group" aria-label="お立場で絞り込む">{filters}</div><div class="gr">{cards}
-</div><div class="npo"><h3>NPO・地域のみなさまへ</h3><p>地域のNPO、市民団体、自治会の方には、無償または減額の相談枠を設けています。まずはお気軽にお声がけください。</p></div></div></section>
+</div></div></section>
+<section class="band" id="free-entry"><div class="in"><h2>{e(fe["headline"])}</h2><p class="lead hd">{e(fe.get("intro", ""))}</p><div class="gr">{free}</div>
+<div class="npo"><h3>{e(npo.get("title", ""))}</h3><p>{e("".join(npo.get("body", "").split()))}</p></div></div></div></section>
 <section class="band" id="cases"><div class="in"><h2>代表的な実績</h2><p class="lead hd">守秘義務のある案件は、依頼者や地域を特定できない形に整理しています。</p><div class="gr">{cases}
 </div><p class="all"><a class="btn g" href="portfolio.html">すべての実績を見る</a></p></div></section>
-<section class="band" id="contact"><div class="in fw"><div><h2>ご相談フォーム</h2><p class="lead">何を頼めばよいか、決まっていなくても大丈夫です。オンラインの初回ヒアリングは無料です。相談したら必ず契約、ということもありません。</p><ol class="fl">{steps}</ol></div>
+<section class="band" id="flow"><div class="in"><h2>{e(of["title"])}</h2><ol class="fl">{steps}</ol><p class="nb">{e(of.get("note", ""))}</p></div></section>
+<section class="band" id="conditions"><div class="in"><h2>{e(oc["title"])}</h2><p class="lead">{e(oc.get("intro", ""))}</p><dl class="co">{conds}</dl></div></section>
+<section class="band" id="contact"><div class="in fw"><div><h2>ご相談フォーム</h2><p class="lead">何を頼めばよいか、決まっていなくても大丈夫です。オンラインの初回ヒアリングは無料です。相談したら必ず契約、ということもありません。</p></div>
 {gform_open(cf, 'id="form"')}
 <div class="w"><label for="menu-sel">ご相談のメニュー{need}</label><select id="menu-sel" data-q="ご相談のメニュー" required><option value="">選択してください</option><option value="まだ決まっていない" data-code="00">まだ決まっていない・相談しながら決めたい</option>{opts}<option value="その他" data-code="99">その他・複数を組み合わせたい</option></select></div>
 <div class="w sel" id="sel" aria-live="polite" hidden></div>
@@ -1141,8 +1150,8 @@ def build_portfolio_html(portfolio, profile):
 <body>
 <div class="wrap">
   <nav class="topnav">
-    <a href="menu.html">← プロフィールに戻る</a>
-    <a href="menu.html#menu">サンプルメニュー</a>
+    <a href="./">← トップページに戻る</a>
+    <a href="price.html#menu">メニューと料金の目安</a>
     <a href="#contact">お仕事のご相談</a>
   </nav>
   <header class="hero">
@@ -1150,7 +1159,7 @@ def build_portfolio_html(portfolio, profile):
     <h1 style="font-size:clamp(30px,6vw,44px)">実績・ポートフォリオ</h1>
     <p class="sub">{e(meta.get('intro','').strip())}</p>
     <div class="cta-row">
-      <a class="btn ghost" href="menu.html#menu">相談できるメニューを見る</a>
+      <a class="btn ghost" href="price.html#menu">相談できるメニューを見る</a>
     </div>
   </header>
   <section id="cases">
@@ -1184,7 +1193,7 @@ def build_readme(d, portfolio):
     a(f"{b['organization_note']}")
     a("")
     a(f"📄 **公開ページ:** {site_url_of(meta)}")
-    a(f"📋 **サービスメニュー:** {site_url_of(meta)}menu")
+    a(f"📋 **メニューと料金の目安:** {site_url_of(meta)}price.html")
     a(f"📁 **ポートフォリオ:** {site_url_of(meta)}portfolio.html")
     a("")
     a("---")
