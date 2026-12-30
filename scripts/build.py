@@ -420,39 +420,65 @@ def build_writings_html(wr):
     )
 
 
+GFORM_NOTE = "次の画面（Googleフォーム）で、お名前とご連絡先を入力して「送信」を押すと完了です。"
+GFORM_JS = """
+document.querySelectorAll("form[data-gform]").forEach(function (f) {
+  // 選んだ項目を相談内容の先頭にまとめて、Googleフォームの1つの欄に渡す
+  f.addEventListener("formdata", function (ev) {
+    var head = "", kind = f.dataset.kind;
+    f.querySelectorAll("[data-q]").forEach(function (s) {
+      if (s.value) head += "【" + s.dataset.q + "】" + s.value + "\\n";
+      var o = s.selectedOptions[0];
+      if (o && o.dataset.kind) kind = o.dataset.kind;
+    });
+    ev.formData.set(f.dataset.msg, head + "\\n" + f.querySelector("textarea").value);
+    ev.formData.set(f.dataset.kindEntry, kind);
+  });
+  f.addEventListener("submit", function () {
+    var p = f.querySelector("[data-status]");
+    p.hidden = false;
+    p.textContent = "Googleフォームを別の画面で開きました。お名前とご連絡先を入力して「送信」を押すと完了です。";
+  });
+});
+"""
+
+
+def gform_open(cf, attrs=""):
+    """Googleフォームを、入力済みの内容つきで開くフォームの開始タグ。"""
+    e = html.escape
+    return (f'<form {attrs} action="{e(cf["google_form"])}" method="GET" target="_blank" data-gform '
+            f'data-msg="{e(cf["entry_message"])}" data-kind-entry="{e(cf["entry_kind"])}" data-kind="{e(cf["kind_default"])}">'
+            f'<input type="hidden" name="usp" value="pp_url">')
+
+
 def build_contact_form(d, prefix=""):
     e = html.escape
     cf = d.get("contact_form", {})
-    action = e(cf.get("action", ""))
-    if not action:
+    if not cf.get("google_form"):
         return ""
     selects = ""
     for i, s in enumerate(cf.get("selects", [])):
         fid = f"{prefix}sel{i}"
-        opts = "".join(f"<option>{e(o)}</option>" for o in s.get("options", []))
+        opts = "".join(
+            f'<option{" data-kind=" + chr(34) + e(cf["kind_training"]) + chr(34) if o in ("研修・講演", "ファシリテーション") else ""}>{e(o)}</option>'
+            for o in s.get("options", []))
         suffix = "（任意）" if s.get("optional") else ""
         selects += (
             f'<div><label for="{fid}">{e(s["name"])}{suffix}</label>'
-            f'<select id="{fid}" name="{e(s["name"])}">'
+            f'<select id="{fid}" data-q="{e(s["name"])}">'
             f'<option value="">選択してください</option>{opts}</select></div>'
         )
-    msg_label = e(cf.get("message_label", "ご相談内容"))
     msg_note = cf.get("message_note", "")
-    note_html = f'<p class="cta-note">{e(msg_note)}</p>' if msg_note else ""
     return f"""
-    <form class="form-grid" action="{action}" method="POST">
-      <input type="hidden" name="_subject" value="プロフィールサイトからのお仕事のご相談">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="text" name="_honey" style="display:none">
-      <div><label for="{prefix}name">お名前 *</label><input id="{prefix}name" name="name" required></div>
-      <div><label for="{prefix}org">団体・企業名</label><input id="{prefix}org" name="organization"></div>
-      <div><label for="{prefix}email">メールアドレス *</label><input id="{prefix}email" name="email" type="email" required></div>
+    {gform_open(cf, 'class="form-grid"')}
       {selects}
-      <div><label for="{prefix}message">{msg_label} *</label>
-        <textarea id="{prefix}message" name="message" required placeholder="現在の状況、解決したいこと、希望時期など"></textarea>
-        {note_html}</div>
-      <button class="btn" type="submit">送信する</button>
-    </form>"""
+      <div><label for="{prefix}message">{e(cf.get("message_label", "ご相談内容"))} *</label>
+        <textarea id="{prefix}message" name="{e(cf["entry_message"])}" maxlength="600" required placeholder="現在の状況、解決したいこと、希望時期など"></textarea>
+        <p class="cta-note">{e(msg_note)}（600字まで。長くなるときは次の画面で書き足せます）</p></div>
+      <div><button class="btn" type="submit">お名前・ご連絡先の入力へ進む</button>
+        <p class="cta-note">{GFORM_NOTE}</p><p class="closing" role="status" data-status hidden></p></div>
+    </form>
+    <script>{GFORM_JS}</script>"""
 
 
 def build_hero_html(d):
@@ -804,9 +830,6 @@ FILTER_JS = """
 """
 
 
-PRICE_FALLBACK_FORM = "https://docs.google.com/forms/d/e/1FAIpQLSdJqaYQYWV0wh7mHLTZ2-Ww2pL1JFcPhEK7YK6m4NC5vUr8wQ/viewform"
-
-
 def build_price_html(d, portfolio):
     """docs/price.html の目印の間に入れる、メニューと料金・代表的な実績・相談フォーム。"""
     e = html.escape
@@ -827,7 +850,8 @@ def build_price_html(d, portfolio):
 <details><summary>こんなときに</summary><ul>{lis(m.get("for_whom"))}</ul></details><details><summary>実施内容とお渡しするもの</summary><ul><b>実施内容</b>{lis(m.get("scope"))}</ul><ul><b>お渡しするもの</b>{lis(m.get("deliverables"))}</ul></details>
 <div class="sp"></div><a class="btn" href="#form" data-menu="{e(m["code"])}" aria-label="{e(m["title"])}について相談する">このメニューを相談する</a></article>"""
         hint = "\n".join(f"・{q}" for q in (m.get("for_whom") or [])[:3])
-        opts += (f'<option value="{e(m["title"])}" data-code="{e(m["code"])}" data-price="{e(m.get("price", ""))}" '
+        kind = f' data-kind="{e(d["contact_form"]["kind_training"])}"' if "training" in m.get("targets", []) else ""
+        opts += (f'<option value="{e(m["title"])}"{kind} data-code="{e(m["code"])}" data-price="{e(m.get("price", ""))}" '
                  f'data-period="{e(m.get("period", ""))}" data-hint="{e(hint)}">{e(m["title"])}</option>')
     cases = ""
     for c in [c for c in portfolio.get("cases", []) if c.get("featured")][:10]:
@@ -841,34 +865,31 @@ def build_price_html(d, portfolio):
         if s["name"] == "ご相談の種類":  # メニューの選択で兼ねる
             continue
         o = "".join(f"<option>{e(v)}</option>" for v in s["options"])
-        sel += (f'<div><label for="s{i}">{e(s["name"])}</label><select id="s{i}" name="{e(s["name"])}">'
+        sel += (f'<div><label for="s{i}">{e(s["name"])}</label><select id="s{i}" data-q="{e(s["name"])}">'
                 f'<option value="">選択してください</option>{o}</select></div>')
     steps = "".join(f'<li><b>{e(s["label"])}</b><span>{e(s["body"])}</span></li>' for s in d["order_flow"]["steps"])
     need = "<i>必須</i>"
-    site = site_url_of(d["meta"]).rstrip("/")
     return f"""<section class="band" id="menu"><div class="in"><h2>メニューと料金の目安</h2><p class="lead">{e(sm.get("price_note", ""))}複数の組み合わせや、より小さなご相談にも対応します。</p>
 <div class="fb" role="group" aria-label="お立場で絞り込む">{filters}</div><div class="gr">{cards}
 </div><div class="npo"><h3>NPO・地域のみなさまへ</h3><p>地域のNPO、市民団体、自治会の方には、無償または減額の相談枠を設けています。まずはお気軽にお声がけください。</p></div></div></section>
 <section class="band" id="cases"><div class="in"><h2>代表的な実績</h2><p class="lead hd">守秘義務のある案件は、依頼者や地域を特定できない形に整理しています。</p><div class="gr">{cases}
 </div><p class="all"><a class="btn g" href="portfolio.html">すべての実績を見る</a></p></div></section>
 <section class="band" id="contact"><div class="in fw"><div><h2>ご相談フォーム</h2><p class="lead">何を頼めばよいか、決まっていなくても大丈夫です。オンラインの初回ヒアリングは無料です。相談したら必ず契約、ということもありません。</p><ol class="fl">{steps}</ol></div>
-<form id="form" action="{e(cf["action"])}" method="POST"><input type="hidden" name="_subject" value="料金の目安ページからのご相談"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_next" value="{e(site)}/price.html?sent=1#contact"><input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-<div class="w"><label for="menu-sel">ご相談のメニュー{need}</label><select id="menu-sel" name="ご相談のメニュー" required><option value="">選択してください</option><option value="まだ決まっていない" data-code="00">まだ決まっていない・相談しながら決めたい</option>{opts}<option value="その他" data-code="99">その他・複数を組み合わせたい</option></select></div>
+{gform_open(cf, 'id="form"')}
+<div class="w"><label for="menu-sel">ご相談のメニュー{need}</label><select id="menu-sel" data-q="ご相談のメニュー" required><option value="">選択してください</option><option value="まだ決まっていない" data-code="00">まだ決まっていない・相談しながら決めたい</option>{opts}<option value="その他" data-code="99">その他・複数を組み合わせたい</option></select></div>
 <div class="w sel" id="sel" aria-live="polite" hidden></div>
-<div><label for="f-name">お名前{need}</label><input id="f-name" name="name" autocomplete="name" required></div><div><label for="f-org">団体・企業名</label><input id="f-org" name="organization" autocomplete="organization"></div>
-<div class="w"><label for="f-mail">メールアドレス{need}</label><input id="f-mail" name="email" type="email" autocomplete="email" required></div>
 {sel}
-<div class="w"><label for="f-msg">{e(cf["message_label"])}{need}</label><textarea id="f-msg" name="message" required placeholder="現在の状況、解決したいことなど"></textarea><small>{e(cf["message_note"])}</small></div>
-<div class="w"><button class="btn" type="submit">送信する</button><small>送信には、外部のフォーム送信サービス（FormSubmit）を使っています。うまく送れないときは、<a href="{e(PRICE_FALLBACK_FORM)}" target="_blank" rel="noopener">こちらのお問い合わせフォーム</a>をご利用ください。</small></div></form></div></section>
+<div class="w"><label for="f-msg">{e(cf["message_label"])}{need}</label><textarea id="f-msg" name="{e(cf["entry_message"])}" maxlength="600" required placeholder="現在の状況、解決したいことなど"></textarea><small>{e(cf["message_note"])}（600字まで。長くなるときは次の画面で書き足せます）</small></div>
+<div class="w"><button class="btn" type="submit">お名前・ご連絡先の入力へ進む</button><small>{GFORM_NOTE}</small><p class="st" role="status" data-status hidden></p></div></form></div></section>
+<script>{GFORM_JS}</script>
 <script>{{
-const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],sel=$('#menu-sel'),box=$('#sel'),msg=$('#f-msg'),ph=msg.placeholder,sub=$('[name=_subject]'),s0=sub.value;
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],sel=$('#menu-sel'),box=$('#sel'),msg=$('#f-msg'),ph=msg.placeholder;
 const bs=all('.fb button'),cs=all('#menu .cd');
 for(const b of bs)b.addEventListener('click',()=>{{for(const x of bs)x.setAttribute('aria-pressed',x===b);for(const c of cs)c.hidden=b.dataset.filter!=='all'&&!c.dataset.targets.split(' ').includes(b.dataset.filter)}});
-const upd=()=>{{const o=sel.selectedOptions[0],d=o.dataset;sub.value=o.value?s0+'：'+o.value:s0;box.hidden=!d.price;box.replaceChildren();if(d.price){{const b=document.createElement('b');b.textContent=o.value;box.append(b,'料金の目安：'+d.price+'　期間の目安：'+d.period)}}msg.placeholder=d.hint?'たとえば、こんなことからお書きください\\n'+d.hint:ph}};
+const upd=()=>{{const o=sel.selectedOptions[0],d=o.dataset;box.hidden=!d.price;box.replaceChildren();if(d.price){{const b=document.createElement('b');b.textContent=o.value;box.append(b,'料金の目安：'+d.price+'　期間の目安：'+d.period)}}msg.placeholder=d.hint?'たとえば、こんなことからお書きください\\n'+d.hint:ph}};
 const pick=c=>{{const o=[...sel.options].find(o=>o.dataset.code===c);if(o){{sel.value=o.value;upd()}}}};
 sel.addEventListener('change',upd);for(const a of all('[data-menu]'))a.addEventListener('click',()=>pick(a.dataset.menu));
 const q=new URLSearchParams(location.search);if(q.get('menu'))pick(q.get('menu'));else upd();
-if(q.get('sent')){{const p=document.createElement('div');p.className='ok';p.setAttribute('role','status');p.textContent='送信ありがとうございました。内容を確認のうえ、ご連絡します。';$('#contact .fw').prepend(p);history.replaceState(null,'','price.html#contact')}}
 }}</script>"""
 
 

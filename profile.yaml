@@ -856,7 +856,13 @@ endnotes:
       body: "適格請求書発行事業者の登録は行っておりません。お見積り・お支払い条件は個別にご相談ください。"
 
 contact_form:
-  action: "https://formsubmit.co/tutti@office626.com"
+  # 受け取りは Google フォーム「お問い合わせフォーム」。サイトで書いた内容を入れた状態で開き、
+  # お名前と連絡先は Google フォーム側で入力してもらう（質問を作り直したら entry の番号も直す）
+  google_form: "https://docs.google.com/forms/d/e/1FAIpQLSdJqaYQYWV0wh7mHLTZ2-Ww2pL1JFcPhEK7YK6m4NC5vUr8wQ/viewform"
+  entry_message: "entry.1779403293"
+  entry_kind: "entry.1430015276"
+  kind_default: "経営支援・アドバイスについて"
+  kind_training: "講演・セミナーの依頼について"
   selects:
     - name: "ご相談の種類"
       options:
