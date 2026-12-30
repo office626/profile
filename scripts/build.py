@@ -905,16 +905,59 @@ const q=new URLSearchParams(location.search);if(q.get('menu'))pick(q.get('menu')
 }}</script>"""
 
 
-def update_price_page(d, portfolio):
-    """手で編集する docs/price.html のうち、目印の間だけを書き換える。"""
-    path = os.path.join(ROOT, "docs/price.html")
-    with open(path, encoding="utf-8") as f:
+def build_read_html(d):
+    """トップページの「執筆・論文」と「取材・note」。新しい順に、profile.yaml の全件を載せる。"""
+    e = html.escape
+
+    def when(it):
+        m = re.match(r"(\d+)年(?:(\d+)月)?", it.get("date", ""))
+        return (int(m[1]), int(m[2] or 99)) if m else (0, 0)
+
+    def li(head, title, url):
+        t = f'<a href="{e(url)}">{e(title)}</a>' if url else f"<b>{e(title)}</b>"
+        return f"<li><span>{e(head)}</span>{t}</li>"
+
+    def head(name, it):
+        date = it.get("date", "")
+        out = f"{name}｜{date}" if when(it) != (0, 0) else name
+        return out + ("｜紙面のみ" if "紙面掲載" in it.get("note", "") else "")
+
+    writings = ""
+    for it in sorted(d["writings"]["items"], key=when, reverse=True):
+        name = it["publication"] + ("（共著）" if "共著" in it.get("note", "") and "共著" not in it["publication"] else "")
+        writings += li(head(name, it), it["title"], it.get("url"))
+    for p in d["writings"].get("author_pages", []):
+        if "note.com" not in p["url"]:
+            writings += li("執筆記事の一覧", p["label"], p["url"])
+    pub = d["publications"][0]
+    writings += li(pub["note"], pub["title"], pub["url"])
+
+    # 「（第1回）」のように続く連載は1行にまとめる
+    groups = {}
+    for it in sorted(d["media_coverage"]["items"], key=when, reverse=True):
+        m = re.match(r"(?:【[^】]*】)?(.*)（(第\d+回)）$", it["title"])
+        groups.setdefault((it["media"], m[1] if m else it["title"]), []).append((m[2] if m else "", it))
+    media = ""
+    for (name, title), its in groups.items():
+        if len(its) == 1:
+            media += li(head(name, its[0][1]), title, its[0][1].get("url"))
+        else:
+            parts = "　".join(f'<a href="{e(it["url"])}">{e(n)}</a>' for n, it in its)
+            media += f"<li><span>{e(head(name, its[0][1]))}</span>{e(title)}<br>{parts}</li>"
+    for n in d.get("featured_notes", []):
+        media += li("note", n["title"], n["url"])
+    return (f"<div><h3>執筆・論文</h3><ul>{writings}</ul></div>\n"
+            f"<div><h3>取材・出演・note</h3><ul>{media}</ul></div>")
+
+
+def update_block(path, mark, body):
+    """手で編集するページのうち、<!-- 目印:START --> と <!-- 目印:END --> の間だけを書き換える。"""
+    with open(os.path.join(ROOT, path), encoding="utf-8") as f:
         page = f.read()
-    start, end = "<!-- PRICE:START -->", "<!-- PRICE:END -->"
+    start, end = f"<!-- {mark}:START -->", f"<!-- {mark}:END -->"
     if page.count(start) != 1 or page.count(end) != 1:
-        sys.exit("docs/price.html にメニュー欄の目印がありません。")
-    head, tail = page[:page.index(start) + len(start)], page[page.index(end):]
-    write("docs/price.html", head + "\n" + build_price_html(d, portfolio) + "\n" + tail)
+        sys.exit(f"{path} に {mark} の目印がありません。")
+    write(path, page[:page.index(start) + len(start)] + "\n" + note_new_tab(body) + "\n" + page[page.index(end):])
 
 
 def build_html(d, portfolio):
@@ -1338,10 +1381,11 @@ def main():
     portfolio = load_portfolio()
 
     write("README.md", build_readme(d, portfolio))
-    # docs/index.html（トップページ）は手で編集するページなので、ここでは書き出さない
+    # docs/index.html（トップページ）と docs/price.html は手で編集するページなので、目印の間だけを書き換える
     write("docs/menu.html", note_new_tab(build_html(d, portfolio)))
     write("docs/portfolio.html", note_new_tab(build_portfolio_html(portfolio, d)))
-    update_price_page(d, portfolio)
+    update_block("docs/price.html", "PRICE", build_price_html(d, portfolio))
+    update_block("docs/index.html", "READ", build_read_html(d))
     write("out/profile-full.md", build_full_md(d))
     for k, name in (("short", "intro-short"), ("medium", "intro-medium"), ("long", "intro-long")):
         write(f"out/{name}.txt", d["intros"][k].strip() + "\n")
