@@ -804,6 +804,86 @@ FILTER_JS = """
 """
 
 
+PRICE_FALLBACK_FORM = "https://docs.google.com/forms/d/e/1FAIpQLSdJqaYQYWV0wh7mHLTZ2-Ww2pL1JFcPhEK7YK6m4NC5vUr8wQ/viewform"
+
+
+def build_price_html(d, portfolio):
+    """docs/price.html の目印の間に入れる、メニューと料金・代表的な実績・相談フォーム。"""
+    e = html.escape
+    sm = d["service_menu"]
+    # いちばん小さく始められるメニュー（featured）を先頭に置く
+    items = sorted(sm.get("items", []), key=lambda m: not m.get("featured"))
+    lis = lambda xs: "".join(f"<li>{e(x)}</li>" for x in xs or [])
+    filters = "".join(
+        f'<button type="button" data-filter="{e(f["key"])}" aria-pressed="{"true" if f["key"] == "all" else "false"}">'
+        f'{e(f["label"])}</button>' for f in sm.get("filters", []))
+    cards = opts = ""
+    for m in items:
+        note = f'<span>{e(m["price_note"])}</span>' if m.get("price_note") else ""
+        tags = "".join(f"<span>{e(t)}</span>" for t in m.get("tags", []))
+        cards += f"""
+<article class="cd" id="m{e(m["code"])}" data-targets="{e(" ".join(m.get("targets", [])))}" data-target="{e((m.get("targets") or ["sme"])[0])}"><div class="tg">{tags}</div><h3>{e(m["title"])}</h3><p>{e(m.get("summary", ""))}</p>
+<div class="pr"><b class="m">{e(m.get("price", ""))}</b><span>期間の目安：{e(m.get("period", ""))}</span>{note}</div>
+<details><summary>こんなときに</summary><ul>{lis(m.get("for_whom"))}</ul></details><details><summary>実施内容とお渡しするもの</summary><ul><b>実施内容</b>{lis(m.get("scope"))}</ul><ul><b>お渡しするもの</b>{lis(m.get("deliverables"))}</ul></details>
+<div class="sp"></div><a class="btn" href="#form" data-menu="{e(m["code"])}" aria-label="{e(m["title"])}について相談する">このメニューを相談する</a></article>"""
+        hint = "\n".join(f"・{q}" for q in (m.get("for_whom") or [])[:3])
+        opts += (f'<option value="{e(m["title"])}" data-code="{e(m["code"])}" data-price="{e(m.get("price", ""))}" '
+                 f'data-period="{e(m.get("period", ""))}" data-hint="{e(hint)}">{e(m["title"])}</option>')
+    cases = ""
+    for c in [c for c in portfolio.get("cases", []) if c.get("featured")][:10]:
+        rows = "".join(f"<dt>{k}</dt><dd>{e(str(c[v]))}</dd>" for k, v in
+                       (("依頼者", "client"), ("担当", "role"), ("内容", "scope"), ("成果", "result"), ("期間", "period")) if c.get(v))
+        tags = "".join(f"<span>{e(t)}</span>" for t in case_tags(c))
+        cases += f'\n<article class="cd cas"><div class="tg">{tags}</div><h3>{e(c["title"])}</h3><dl>{rows}</dl></article>'
+    cf = d["contact_form"]
+    sel = ""
+    for i, s in enumerate(cf["selects"]):
+        if s["name"] == "ご相談の種類":  # メニューの選択で兼ねる
+            continue
+        o = "".join(f"<option>{e(v)}</option>" for v in s["options"])
+        sel += (f'<div><label for="s{i}">{e(s["name"])}</label><select id="s{i}" name="{e(s["name"])}">'
+                f'<option value="">選択してください</option>{o}</select></div>')
+    steps = "".join(f'<li><b>{e(s["label"])}</b><span>{e(s["body"])}</span></li>' for s in d["order_flow"]["steps"])
+    need = "<i>必須</i>"
+    site = site_url_of(d["meta"]).rstrip("/")
+    return f"""<section class="band" id="menu"><div class="in"><h2>メニューと料金の目安</h2><p class="lead">{e(sm.get("price_note", ""))}複数の組み合わせや、より小さなご相談にも対応します。</p>
+<div class="fb" role="group" aria-label="お立場で絞り込む">{filters}</div><div class="gr">{cards}
+</div><div class="npo"><h3>NPO・地域のみなさまへ</h3><p>地域のNPO、市民団体、自治会の方には、無償または減額の相談枠を設けています。まずはお気軽にお声がけください。</p></div></div></section>
+<section class="band" id="cases"><div class="in"><h2>代表的な実績</h2><p class="lead hd">守秘義務のある案件は、依頼者や地域を特定できない形に整理しています。</p><div class="gr">{cases}
+</div><p class="all"><a class="btn g" href="portfolio.html">すべての実績を見る</a></p></div></section>
+<section class="band" id="contact"><div class="in fw"><div><h2>ご相談フォーム</h2><p class="lead">何を頼めばよいか、決まっていなくても大丈夫です。オンラインの初回ヒアリングは無料です。相談したら必ず契約、ということもありません。</p><ol class="fl">{steps}</ol></div>
+<form id="form" action="{e(cf["action"])}" method="POST"><input type="hidden" name="_subject" value="料金の目安ページからのご相談"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_next" value="{e(site)}/price.html?sent=1#contact"><input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="w"><label for="menu-sel">ご相談のメニュー{need}</label><select id="menu-sel" name="ご相談のメニュー" required><option value="">選択してください</option><option value="まだ決まっていない" data-code="00">まだ決まっていない・相談しながら決めたい</option>{opts}<option value="その他" data-code="99">その他・複数を組み合わせたい</option></select></div>
+<div class="w sel" id="sel" aria-live="polite" hidden></div>
+<div><label for="f-name">お名前{need}</label><input id="f-name" name="name" autocomplete="name" required></div><div><label for="f-org">団体・企業名</label><input id="f-org" name="organization" autocomplete="organization"></div>
+<div class="w"><label for="f-mail">メールアドレス{need}</label><input id="f-mail" name="email" type="email" autocomplete="email" required></div>
+{sel}
+<div class="w"><label for="f-msg">{e(cf["message_label"])}{need}</label><textarea id="f-msg" name="message" required placeholder="現在の状況、解決したいことなど"></textarea><small>{e(cf["message_note"])}</small></div>
+<div class="w"><button class="btn" type="submit">送信する</button><small>送信には、外部のフォーム送信サービス（FormSubmit）を使っています。うまく送れないときは、<a href="{e(PRICE_FALLBACK_FORM)}" target="_blank" rel="noopener">こちらのお問い合わせフォーム</a>をご利用ください。</small></div></form></div></section>
+<script>{{
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],sel=$('#menu-sel'),box=$('#sel'),msg=$('#f-msg'),ph=msg.placeholder,sub=$('[name=_subject]'),s0=sub.value;
+const bs=all('.fb button'),cs=all('#menu .cd');
+for(const b of bs)b.addEventListener('click',()=>{{for(const x of bs)x.setAttribute('aria-pressed',x===b);for(const c of cs)c.hidden=b.dataset.filter!=='all'&&!c.dataset.targets.split(' ').includes(b.dataset.filter)}});
+const upd=()=>{{const o=sel.selectedOptions[0],d=o.dataset;sub.value=o.value?s0+'：'+o.value:s0;box.hidden=!d.price;box.replaceChildren();if(d.price){{const b=document.createElement('b');b.textContent=o.value;box.append(b,'料金の目安：'+d.price+'　期間の目安：'+d.period)}}msg.placeholder=d.hint?'たとえば、こんなことからお書きください\\n'+d.hint:ph}};
+const pick=c=>{{const o=[...sel.options].find(o=>o.dataset.code===c);if(o){{sel.value=o.value;upd()}}}};
+sel.addEventListener('change',upd);for(const a of all('[data-menu]'))a.addEventListener('click',()=>pick(a.dataset.menu));
+const q=new URLSearchParams(location.search);if(q.get('menu'))pick(q.get('menu'));else upd();
+if(q.get('sent')){{const p=document.createElement('div');p.className='ok';p.setAttribute('role','status');p.textContent='送信ありがとうございました。内容を確認のうえ、ご連絡します。';$('#contact .fw').prepend(p);history.replaceState(null,'','price.html#contact')}}
+}}</script>"""
+
+
+def update_price_page(d, portfolio):
+    """手で編集する docs/price.html のうち、目印の間だけを書き換える。"""
+    path = os.path.join(ROOT, "docs/price.html")
+    with open(path, encoding="utf-8") as f:
+        page = f.read()
+    start, end = "<!-- PRICE:START -->", "<!-- PRICE:END -->"
+    if page.count(start) != 1 or page.count(end) != 1:
+        sys.exit("docs/price.html にメニュー欄の目印がありません。")
+    head, tail = page[:page.index(start) + len(start)], page[page.index(end):]
+    write("docs/price.html", head + "\n" + build_price_html(d, portfolio) + "\n" + tail)
+
+
 def build_html(d, portfolio):
     b = d["basic"]
     e = html.escape
@@ -1228,6 +1308,7 @@ def main():
     # docs/index.html（トップページ）は手で編集するページなので、ここでは書き出さない
     write("docs/menu.html", note_new_tab(build_html(d, portfolio)))
     write("docs/portfolio.html", note_new_tab(build_portfolio_html(portfolio, d)))
+    update_price_page(d, portfolio)
     write("out/profile-full.md", build_full_md(d))
     for k, name in (("short", "intro-short"), ("medium", "intro-medium"), ("long", "intro-long")):
         write(f"out/{name}.txt", d["intros"][k].strip() + "\n")

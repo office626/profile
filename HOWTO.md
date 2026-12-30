@@ -4,7 +4,7 @@
 
 **編集するのは `profile.yaml` だけです。**
 README.md も docs/menu.html（/menu）も、そこから自動生成されます。
-例外はトップページの docs/index.html と料金の docs/price.html で、この2つは直接編集します。
+例外はトップページの docs/index.html と料金の docs/price.html で、この2つは直接編集します。ただし price.html の「PRICE:START」から「PRICE:END」まで（メニューと料金、代表的な実績、相談フォーム）は、profile.yaml と portfolio.yaml から自動で作られます。
 生成物を手で直しても、次回のビルドで消えます。
 
 ---
