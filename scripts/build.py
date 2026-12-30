@@ -148,6 +148,7 @@ h3 { font-family: var(--mincho); font-size: 17px; margin: 0 0 8px; }
 .plainlist li { padding: 10px 0; border-bottom: 1px dotted var(--rule); font-size: 14.5px; }
 .plainlist .when { display: inline-block; width: 118px; border: 0; padding: 0; }
 .creds { display: grid; gap: 28px; }
+.cred-logo { display: block; width: 150px; height: auto; margin: 10px 0 14px; padding: 14px; background: #fff; border-radius: 12px; }
 .credgroup h3 { font-family: var(--mono); font-size: 11.5px; letter-spacing: .16em;
   color: var(--accent); margin: 0 0 10px; padding-bottom: 8px; border-bottom: 1px solid var(--rule); }
 .credgroup ul { margin: 0; padding-left: 1.15em; }
@@ -379,9 +380,11 @@ def cred_item_html(item, e):
     if isinstance(item, dict):
         label = item.get("label", "")
         url = item.get("url")
+        logo = (f'<img class="cred-logo" src="{e(item["logo"])}" alt="{e(item.get("logo_alt", ""))}" loading="lazy">'
+                if item.get("logo") else "")
         if url:
-            return f'<li><a href="{e(url)}">{e(label)}</a></li>'
-        return f"<li>{e(label)}</li>"
+            return f'<li><a href="{e(url)}">{e(label)}</a>{logo}</li>'
+        return f"<li>{e(label)}{logo}</li>"
     return f"<li>{e(item)}</li>"
 
 
