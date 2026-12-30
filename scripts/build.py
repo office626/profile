@@ -86,11 +86,11 @@ def write(path, text):
 def shared_css():
     return """
 :root {
-  --ink: #16232E; --ink-soft: #4A5A66; --paper: #F2F1ED; --panel: #FBFAF7;
-  --rule: #D8D5CC; --accent: #3F7A6E;
-  --mincho: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
-  --gothic: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
-  --mono: ui-monospace, "SFMono-Regular", "Menlo", monospace;
+  --ink: #123C45; --ink-soft: #4B6065; --paper: #FDF6EB; --panel: #FFFDF8;
+  --rule: #E6D7BD; --accent: #17616A; --mustard: #E0A11B;
+  --mincho: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", sans-serif;
+  --gothic: "Zen Kaku Gothic New", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
+  --mono: var(--gothic);
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--gothic);
@@ -114,7 +114,7 @@ section { padding: 48px 0 8px; border-bottom: 1px solid var(--rule); }
 section:last-of-type { border-bottom: 0; }
 h2 { font-family: var(--mincho); font-size: 21px; font-weight: 600; margin: 0 0 24px;
   letter-spacing: .08em; display: flex; align-items: baseline; gap: 14px; }
-h2::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+h2::after { content: ""; flex: 1; height: 3px; border-radius: 3px; background: var(--mustard); opacity: .75; }
 h3 { font-family: var(--mincho); font-size: 17px; margin: 0 0 8px; }
 .lead { color: var(--ink-soft); font-size: 14.5px; margin: 0 0 20px; }
 .audience-grid { display: grid; gap: 12px; }
@@ -126,7 +126,7 @@ h3 { font-family: var(--mincho); font-size: 17px; margin: 0 0 8px; }
   border-left: 3px solid var(--accent); padding: 22px 24px; margin-bottom: 16px; }
 .highlight-box h3 { color: var(--accent); font-size: 16px; margin-bottom: 10px; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.chip { font-size: 11px; font-weight: 600; padding: 5px 9px; border-radius: 2px;
+.chip { font-size: 11px; font-weight: 600; padding: 5px 9px; border-radius: 8px;
   color: var(--c); border: 1px solid color-mix(in srgb, var(--c) 35%, transparent);
   background: color-mix(in srgb, var(--c) 7%, transparent); }
 .cards { display: grid; gap: 14px; }
@@ -163,11 +163,11 @@ dl.contact { margin: 0; }
 .form-grid { display: grid; gap: 14px; max-width: 560px; }
 .form-grid label { display: block; font-size: 13px; margin-bottom: 4px; color: var(--ink-soft); }
 .form-grid input, .form-grid textarea, .form-grid select {
-  width: 100%; padding: 10px 12px; border: 1px solid var(--rule); border-radius: 2px;
+  width: 100%; padding: 10px 12px; border: 1px solid var(--rule); border-radius: 8px;
   font: inherit; background: #fff; }
 .form-grid textarea { min-height: 120px; resize: vertical; }
 .btn { display: inline-block; padding: 12px 24px; background: var(--accent); color: #fff;
-  border: 0; border-radius: 2px; font: inherit; cursor: pointer; }
+  border: 0; border-radius: 999px; font: inherit; cursor: pointer; text-decoration: none; }
 .endnotes { color: var(--ink-soft); font-size: 12.5px; line-height: 1.9; }
 .endnotes h2 { font-family: var(--mono); font-size: 11.5px; letter-spacing: .16em;
   color: var(--ink-soft); margin-bottom: 14px; }
@@ -175,11 +175,11 @@ dl.contact { margin: 0; }
 footer { padding: 40px 0 96px; font-family: var(--mono); font-size: 11.5px; color: var(--ink-soft); }
 
 /* --- 顧客属性別のアクセント（低彩度） --- */
-[data-target="municipality"] { --c: #3D6B99; }
-[data-target="enterprise"]   { --c: #2F4A6B; }
-[data-target="sme"]          { --c: #3F7A6E; }
-[data-target="support"]      { --c: #A9713C; }
-[data-target="training"]     { --c: #6B5A8E; }
+[data-target="municipality"] { --c: #B05C0C; }
+[data-target="enterprise"]   { --c: #17616A; }
+[data-target="sme"]          { --c: #4B7A3A; }
+[data-target="support"]      { --c: #8A6100; }
+[data-target="training"]     { --c: #3A6F93; }
 
 /* --- HERO --- */
 .hero { padding: 40px 0 44px; border-bottom: 1px solid var(--rule); }
@@ -192,7 +192,7 @@ footer { padding: 40px 0 96px; font-family: var(--mono); font-size: 11.5px; colo
 .hero-body { flex: 1 1 380px; }
 .domains { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 26px; padding: 0; list-style: none; }
 .domains li { font-size: 12px; color: var(--ink-soft); border: 1px solid var(--rule);
-  background: var(--panel); padding: 5px 10px; border-radius: 2px; }
+  background: var(--panel); padding: 5px 10px; border-radius: 8px; }
 .cta-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .btn.ghost { background: transparent; color: var(--accent);
   border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--rule)); }
@@ -209,7 +209,7 @@ footer { padding: 40px 0 96px; font-family: var(--mono); font-size: 11.5px; colo
 
 /* --- 相談例 --- */
 .voice-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
-.voice { background: var(--panel); border: 1px solid var(--rule); border-radius: 2px;
+.voice { background: var(--panel); border: 1px solid var(--rule); border-radius: 8px;
   padding: 14px 16px; font-size: 14px; position: relative; }
 .voice::before { content: "“"; font-family: var(--mincho); color: var(--accent);
   font-size: 22px; line-height: 1; margin-right: 4px; }
@@ -218,13 +218,13 @@ footer { padding: 40px 0 96px; font-family: var(--mono); font-size: 11.5px; colo
 /* --- サービスメニュー --- */
 .filterbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; }
 .filterbar button { font: inherit; font-size: 13px; padding: 7px 15px; cursor: pointer;
-  background: transparent; color: var(--ink-soft); border: 1px solid var(--rule); border-radius: 2px; }
+  background: transparent; color: var(--ink-soft); border: 1px solid var(--rule); border-radius: 8px; }
 .filterbar button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
 .menu-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
 .menu-card { background: var(--panel); border: 1px solid var(--rule); border-top: 3px solid var(--c, var(--accent));
   padding: 20px 22px 22px; display: flex; flex-direction: column;
   transition: transform .15s ease, box-shadow .15s ease; }
-.menu-card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(22,35,46,.07); }
+.menu-card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(18,60,69,.07); }
 .menu-card.is-hidden { display: none; }
 .menu-card .no { font-family: var(--mono); font-size: 10.5px; letter-spacing: .16em;
   color: var(--ink-soft); margin: 0 0 8px; }
@@ -289,9 +289,13 @@ footer { padding: 40px 0 96px; font-family: var(--mono); font-size: 11.5px; colo
 .taglist { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 18px 0; padding: 0; }
 .taglist li { font-size: 13px; background: #fff; border: 1px solid var(--rule); padding: 6px 12px; }
 
+:is(.card, .audience-card, .voice, .menu-card, .case-card, .steps li, .highlight-box) { border-radius: 12px; }
+.note-card img, .hero img { border-radius: 12px; }
+.menu-card .btn { text-align: center; }
+
 /* --- 常時表示CTA --- */
 .sticky-cta { position: fixed; right: 24px; bottom: 24px; z-index: 20;
-  box-shadow: 0 4px 16px rgba(22,35,46,.16); text-decoration: none; }
+  box-shadow: 0 4px 16px rgba(18,60,69,.16); text-decoration: none; }
 @media (max-width: 640px) {
   .timeline > li { grid-template-columns: 1fr; }
   .row { grid-template-columns: 1fr; }
@@ -886,6 +890,8 @@ def build_html(d, portfolio):
 <meta property="og:url" content="{e(site_url)}menu">
 {f'<meta property="og:image" content="{e(og_image_url)}">' if og_image else ''}
 <meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>{shared_css()}</style>
 </head>
 <body>
@@ -1027,6 +1033,8 @@ def build_portfolio_html(portfolio, profile):
 <meta property="og:type" content="article">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>{shared_css()}</style>
 </head>
 <body>
