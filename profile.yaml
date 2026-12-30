@@ -859,53 +859,11 @@ endnotes:
       body: "適格請求書発行事業者の登録は行っておりません。お見積り・お支払い条件は個別にご相談ください。"
 
 contact_form:
-  # 受け取りは Google フォーム「お問い合わせフォーム」。サイトで書いた内容を入れた状態で開き、
-  # お名前と連絡先は Google フォーム側で入力してもらう（質問を作り直したら entry の番号も直す）
-  google_form: "https://docs.google.com/forms/d/e/1FAIpQLSdJqaYQYWV0wh7mHLTZ2-Ww2pL1JFcPhEK7YK6m4NC5vUr8wQ/viewform"
-  entry_message: "entry.1779403293"
-  entry_kind: "entry.1430015276"
-  kind_default: "経営支援・アドバイスについて"
-  kind_training: "講演・セミナーの依頼について"
-  selects:
-    - name: "ご相談の種類"
-      options:
-        - "経営・事業戦略"
-        - "経営改善"
-        - "AI・DX"
-        - "自治体政策"
-        - "官民共創"
-        - "地域産業支援"
-        - "研修・講演"
-        - "ファシリテーション"
-        - "その他"
-        - "まだ決まっていない"
-    - name: "ご所属"
-      options:
-        - "自治体"
-        - "国・公共機関"
-        - "大企業"
-        - "中小企業"
-        - "商工会・商工会議所"
-        - "金融機関"
-        - "その他支援機関"
-        - "NPO・市民団体"
-        - "その他"
-    - name: "希望時期"
-      options:
-        - "すぐに相談したい"
-        - "1か月以内"
-        - "3か月以内"
-        - "半年以内"
-        - "情報収集中"
-    - name: "予算感"
-      optional: true
-      options:
-        - "10万円未満"
-        - "10〜30万円"
-        - "30〜100万円"
-        - "100万円以上"
-        - "未定"
-  message_label: "ご相談内容"
+  # 相談専用の Google フォーム「ご相談フォーム」。料金の目安のページに埋め込み、メニューのボタンから
+  # 「ご相談のメニュー」が選ばれた状態で開く。メニューの名前（service_menu の title）を変えたら、
+  # Google フォームの選択肢も同じ文字に直す（違うと選ばれないまま開く）。
+  google_form: "https://docs.google.com/forms/d/e/1FAIpQLSfDtA_0sZl2HTuXGvNE7wWldIMI2HTrCMATbBsMyTIvrGuyhQ/viewform"
+  entry_menu: "entry.8259708"
   message_note: "まだ整理できていなくても、そのままお書きください。"
 
 contacts:

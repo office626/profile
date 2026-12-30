@@ -94,12 +94,6 @@ dl.contact { margin: 0; }
 .pub-list li { margin-bottom: 10px; }
 .case-mini { font-size: 13.5px; color: var(--ink-soft); margin-bottom: 14px; }
 .case-mini strong { color: var(--ink); }
-.form-grid { display: grid; gap: 14px; max-width: 560px; }
-.form-grid label { display: block; font-size: 13px; margin-bottom: 4px; color: var(--ink-soft); }
-.form-grid input, .form-grid textarea, .form-grid select {
-  width: 100%; padding: 10px 12px; border: 1px solid var(--rule); border-radius: 8px;
-  font: inherit; background: #fff; }
-.form-grid textarea { min-height: 120px; resize: vertical; }
 .btn { display: inline-block; padding: 12px 24px; background: var(--accent); color: #fff;
   border: 0; border-radius: 999px; font: inherit; cursor: pointer; text-decoration: none; }
 .endnotes { color: var(--ink-soft); font-size: 12.5px; line-height: 1.9; }
@@ -607,34 +601,8 @@ footer { padding: 40px 0 96px; font-family: var(--mono); font-size: 11.5px; colo
     <h2>お仕事のご相談</h2>
     <p class="lead">事例の詳細や、類似案件のご相談を承ります。まだ依頼内容が決まっていない段階でも構いません。</p>
     
-    <form class="form-grid" action="https://docs.google.com/forms/d/e/1FAIpQLSdJqaYQYWV0wh7mHLTZ2-Ww2pL1JFcPhEK7YK6m4NC5vUr8wQ/viewform" method="GET" target="_blank" data-gform data-msg="entry.1779403293" data-kind-entry="entry.1430015276" data-kind="経営支援・アドバイスについて"><input type="hidden" name="usp" value="pp_url">
-      <div><label for="pf-sel0">ご相談の種類</label><select id="pf-sel0" data-q="ご相談の種類"><option value="">選択してください</option><option>経営・事業戦略</option><option>経営改善</option><option>AI・DX</option><option>自治体政策</option><option>官民共創</option><option>地域産業支援</option><option data-kind="講演・セミナーの依頼について">研修・講演</option><option data-kind="講演・セミナーの依頼について">ファシリテーション</option><option>その他</option><option>まだ決まっていない</option></select></div><div><label for="pf-sel1">ご所属</label><select id="pf-sel1" data-q="ご所属"><option value="">選択してください</option><option>自治体</option><option>国・公共機関</option><option>大企業</option><option>中小企業</option><option>商工会・商工会議所</option><option>金融機関</option><option>その他支援機関</option><option>NPO・市民団体</option><option>その他</option></select></div><div><label for="pf-sel2">希望時期</label><select id="pf-sel2" data-q="希望時期"><option value="">選択してください</option><option>すぐに相談したい</option><option>1か月以内</option><option>3か月以内</option><option>半年以内</option><option>情報収集中</option></select></div><div><label for="pf-sel3">予算感（任意）</label><select id="pf-sel3" data-q="予算感"><option value="">選択してください</option><option>10万円未満</option><option>10〜30万円</option><option>30〜100万円</option><option>100万円以上</option><option>未定</option></select></div>
-      <div><label for="pf-message">ご相談内容 *</label>
-        <textarea id="pf-message" name="entry.1779403293" maxlength="600" required placeholder="現在の状況、解決したいこと、希望時期など"></textarea>
-        <p class="cta-note">まだ整理できていなくても、そのままお書きください。（600字まで。長くなるときは次の画面で書き足せます）</p></div>
-      <div><button class="btn" type="submit">お名前・ご連絡先の入力へ進む</button>
-        <p class="cta-note">次の画面（Googleフォーム）で、お名前とご連絡先を入力して「送信」を押すと完了です。</p><p class="closing" role="status" data-status hidden></p></div>
-    </form>
-    <script>
-document.querySelectorAll("form[data-gform]").forEach(function (f) {
-  // 選んだ項目を相談内容の先頭にまとめて、Googleフォームの1つの欄に渡す
-  f.addEventListener("formdata", function (ev) {
-    var head = "", kind = f.dataset.kind;
-    f.querySelectorAll("[data-q]").forEach(function (s) {
-      if (s.value) head += "【" + s.dataset.q + "】" + s.value + "\n";
-      var o = s.selectedOptions[0];
-      if (o && o.dataset.kind) kind = o.dataset.kind;
-    });
-    ev.formData.set(f.dataset.msg, head + "\n" + f.querySelector("textarea").value);
-    ev.formData.set(f.dataset.kindEntry, kind);
-  });
-  f.addEventListener("submit", function () {
-    var p = f.querySelector("[data-status]");
-    p.hidden = false;
-    p.textContent = "Googleフォームを別の画面で開きました。お名前とご連絡先を入力して「送信」を押すと完了です。";
-  });
-});
-</script>
+    <p><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfDtA_0sZl2HTuXGvNE7wWldIMI2HTrCMATbBsMyTIvrGuyhQ/viewform?usp=pp_url" target="_blank" rel="noopener">ご相談フォームを開く</a></p>
+    <p class="cta-note">Googleフォームが別の画面で開きます。まだ整理できていなくても、そのままお書きください。</p>
   </section>
   <footer>LAST UPDATED 2026-12-27<p style="margin-top:12px;line-height:1.8">このサイトでは、利用状況を知るためにGoogleアナリティクスを使っています。Cookieを通じて、閲覧したページなどの情報が、お名前などの分からない形でGoogleに送られます。<a href="https://policies.google.com/technologies/partner-sites?hl=ja">Googleによるデータの扱い</a></p></footer>
 </div>

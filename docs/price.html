@@ -51,11 +51,9 @@ header .btn{min-height:44px;padding:6px 20px;font-size:15px;white-space:nowrap}
 .fl{counter-reset:s;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;margin-top:36px}.fl li{counter-increment:s;border-top:3px solid var(--kakif);padding-top:16px}.fl li::before{content:counter(s);display:block;width:34px;height:34px;border-radius:50%;background:var(--btn);color:#fff;font-weight:700;line-height:34px;text-align:center;margin-bottom:10px}.fl b{display:block}.fl span{display:block;font-size:15px;line-height:1.7;color:var(--sub)}
 .co{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,5vw,64px);margin-top:28px}.co div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;padding:13px 0;border-bottom:1px solid var(--line);line-height:1.7}.co dt{font-weight:700}
 @media(max-width:1000px){.fl{grid-template-columns:minmax(0,1fr);gap:0}.fl li{position:relative;border-top:1px solid var(--line);padding:16px 0 16px 50px}.fl li::before{position:absolute;left:0;top:18px}}@media(max-width:700px){.co{grid-template-columns:minmax(0,1fr)}}
-form{background:var(--bg);color:var(--ink);border-radius:20px;padding:clamp(22px,3.4vw,40px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 18px}form :focus-visible{outline-color:var(--btn)!important}form .w{grid-column:1/-1}form label{display:block;font-weight:700;font-size:15px;margin-bottom:4px}form label i{font-style:normal;font-size:13px;color:#a03a12;margin-left:6px}
-form :is(input,select,textarea){width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1.5px solid #8fa09f;border-radius:10px;padding:10px 12px;min-height:50px}form textarea{min-height:210px;resize:vertical;line-height:1.75}form .hp{position:absolute;left:-9999px}form small{display:block;font-size:14px;line-height:1.7;color:var(--sub);margin-top:6px}form button{border:0;cursor:pointer;font:inherit;font-weight:700;font-size:18px;min-height:58px;padding:10px 44px}
-.sel{background:var(--lake);border-radius:12px;padding:14px 18px;font-size:15px;line-height:1.75}.sel b{display:block}.st{margin-top:14px;padding:12px 16px;border-radius:10px;background:var(--lake);font-weight:700;font-size:15px}
+.fw>div:first-child{position:sticky;top:110px}.gf{min-width:0}.gf iframe{display:block;width:100%;height:1720px;border:0;border-radius:20px;background:#fff}.gf p{font-size:14px;margin-top:14px;color:#d3e6e2}.gf a{color:#fff}
 footer{background:var(--deep);color:#fff;padding:32px max(5vw,20px) 40px;font-size:14px}footer .in{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;border-top:1px solid #ffffff33;padding-top:24px}footer a{padding:8px 0}footer p{margin-right:auto}
-@media(max-width:820px){.fw,form{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.fw>div:first-child{position:static}.fw{grid-template-columns:minmax(0,1fr)}}
 </style>
 <main><section class="band top"><div class="in"><h1>料金の目安とご相談</h1><p class="lead">サービスメニューごとに、期間と料金の目安をまとめています。気になるメニューの「相談する」を押すと、下のフォームにそのメニューが入ります。</p><p class="jump"><a class="btn" href="#menu">メニューと料金を見る</a><a class="btn g" href="#contact">相談フォームへ</a></p></div></section>
 <!-- PRICE:START -->
@@ -64,55 +62,55 @@ footer{background:var(--deep);color:#fff;padding:32px max(5vw,20px) 40px;font-si
 <article class="cd" id="m13" data-targets="sme enterprise municipality support" data-target="sme"><div class="tg"><span>中小企業</span><span>大企業</span><span>自治体</span><span>支援機関</span></div><h3>スポット壁打ち・セカンドオピニオン</h3><p>まず一度、専門家の見立てだけ聞きたいという方へ。最も小さく始められる入口です。</p>
 <div class="pr"><b class="m">3万円〜5万円</b><span>期間の目安：60〜90分／単発</span></div>
 <details><summary>こんなときに</summary><ul><li>まず専門家の意見を聞きたい</li><li>提案書を第三者に見てほしい</li><li>プロジェクトの方向性を確認したい</li><li>他社コンサルの提案を評価したい</li></ul></details><details><summary>実施内容とお渡しするもの</summary><ul><b>実施内容</b><li>オンライン60〜90分</li><li>必要に応じて事前資料を確認</li></ul><ul><b>お渡しするもの</b><li>その場での論点整理・助言</li></ul></details>
-<div class="sp"></div><a class="btn" href="#form" data-menu="13" aria-label="スポット壁打ち・セカンドオピニオンについて相談する">このメニューを相談する</a></article>
+<div class="sp"></div><a class="btn" href="#contact" data-menu="https://docs.google.com/forms/d/e/1FAIpQLSfDtA_0sZl2HTuXGvNE7wWldIMI2HTrCMATbBsMyTIvrGuyhQ/viewform?usp=pp_url&amp;entry.8259708=%E3%82%B9%E3%83%9D%E3%83%83%E3%83%88%E5%A3%81%E6%89%93%E3%81%A1%E3%83%BB%E3%82%BB%E3%82%AB%E3%83%B3%E3%83%89%E3%82%AA%E3%83%94%E3%83%8B%E3%82%AA%E3%83%B3&amp;embedded=true" data-code="13" aria-label="スポット壁打ち・セカンドオピニオンについて相談する">このメニューを相談する</a></article>
 <article class="cd" id="m01" data-targets="sme enterprise" data-target="sme"><div class="tg"><span>中小企業</span><span>大企業</span></div><h3>経営・事業構想 2週間整理パック</h3><p>頭の中にある構想を、社内で説明できる資料と実行ステップに落とし込みます。</p>
 <div class="pr"><b class="m">20万円〜30万円</b><span>期間の目安：2週間〜1か月</span></div>
 <details><summary>こんなときに</summary><ul><li>新規事業のアイデアはあるが整理できていない</li><li>社長や責任者の頭の中に構想はある</li><li>幹部や社内に説明できる資料がない</li><li>何から着手すればいいか決まらない</li></ul></details><details><summary>実施内容とお渡しするもの</summary><ul><b>実施内容</b><li>経営者・責任者ヒアリング</li><li>現状と課題の整理</li><li>事業構想の構造化</li><li>優先順位整理</li><li>実行ステップ設計</li><li>経営会議・幹部説明用資料作成</li></ul><ul><b>お渡しするもの</b><li>構想整理資料</li><li>課題・論点一覧</li><li>12か月程度の実行ロードマップ</li><li>幹部説明用資料</li></ul></details>
-<div class="sp"></div><a class="btn" href="#form" data-menu="01" aria-label="経営・事業構想 2週間整理パックについて相談する">このメニューを相談する</a></article>
+<div class="sp"></div><a class="btn" href="#contact" data-menu="https://docs.google.com/forms/d/e/1FAIpQLSfDtA_0sZl2HTuXGvNE7wWldIMI2HTrCMATbBsMyTIvrGuyhQ/viewform?usp=pp_url&amp;entry.8259708=%E7%B5%8C%E5%96%B6%E3%83%BB%E4%BA%8B%E6%A5%AD%E6%A7%8B%E6%83%B3+2%E9%80%B1%E9%96%93%E6%95%B4%E7%90%86%E3%83%91%E3%83%83%E3%82%AF&amp;embedded=true" data-code="01" aria-label="経営・事業構想 2週間整理パックについて相談する">このメニューを相談する</a></article>
 <article class="cd" id="m02" data-targets="sme" data-target="sme"><div class="tg"><span>中小企業</span></div><h3>経営改善・数値計画伴走</h3><p>計画をつくって終わりにせず、月次で数字を見ながら経営判断を支えます。</p>
 <div class="pr"><b class="m">月額5万円〜15万円程度</b><span>期間の目安：3〜6か月</span><span>制度・支援機関経由の場合は別途ご案内します。</span></div>
 <details><summary>こんなときに</summary><ul><li>利益や資金繰りに不安がある</li><li>金融機関へ説明できる計画を作りたい</li><li>経営改善計画を作っただけで終わらせたくない</li><li>毎月数字を見ながら経営したい</li></ul></details><details><summary>実施内容とお渡しするもの</summary><ul><b>実施内容</b><li>決算書分析</li><li>経営課題整理</li><li>売上・利益計画</li><li>資金繰り整理</li><li>経営改善計画作成</li><li>金融機関説明資料整理</li><li>月次モニタリング</li></ul><ul><b>お渡しするもの</b><li>財務分析資料</li><li>経営改善計画</li><li>損益計画</li><li>資金繰り表</li><li>アクションプラン</li></ul></details>
-<div class="sp"></div><a class="btn" href="#form" data-menu="02" aria-label="経営改善・数値計画伴走について相談する">このメニューを相談する</a></article>
+<div class="sp"></div><a class="btn" href="#contact" data-menu="https://docs.google.com/forms/d/e/1FAIpQLSfDtA_0sZl2HTuXGvNE7wWldIMI2HTrCMATbBsMyTIvrGuyhQ/viewform?usp=pp_url&amp;entry.8259708=%E7%B5%8C%E5%96%B6%E6%94%B9%E5%96%84%E3%83%BB%E6%95%B0%E5%80%A4%E8%A8%88%E7%94%BB%E4%BC%B4%E8%B5%B0&amp;embedded=true" data-code="02" aria-label="経営改善・数値計画伴走について相談する">このメニューを相談する</a></article>
 <article class="cd" id="m03" data-targets="sme" data-target="sme"><div class="tg"><span>中小企業</span></div><h3>生産性向上・業務見直し診断</h3><p>現場の業務を可視化し、どこから手を付けると効くのかを順番に整理します。</p>
 <div class="pr"><b class="m">15万円〜</b><span>期間の目安：1〜2か月</span><span>公的支援制度を利用できる場合はご案内します。</span></div>
 <details><summary>こんなときに</summary><ul><li>忙しいのに利益が増えない</li><li>人手不足が続いている</li><li>特定の社員に業務が集中している</li><li>無駄な作業を減らしたい</li></ul></details><details><summary>実施内容とお渡しするもの</summary><ul><b>実施内容</b><li>業務ヒアリング</li><li>業務フロー可視化</li><li>作業時間分析</li><li>ボトルネック特定</li><li>AI・デジタル活用可能性確認</li><li>改善テーマ優先順位付け</li></ul><ul><b>お渡しするもの</b><li>現状業務フロー</li><li>課題一覧</li><li>改善優先順位</li><li>改善ロードマップ</li><li>AI・ICT活用候補一覧</li></ul></details>
-<div class="sp"></div><a class="btn" href="#form" data-menu="03" aria-label="生産性向上・業務見直し診断について相談する">このメニューを相談する</a></article>
+<div class="sp"></div><a class="btn" href="#contact" data-menu="https://docs.google.com/forms/d/e/1FAIpQLSfDtA_0sZl2HTuXGvNE7wWldIMI2HTrCMATbBsMyTIvrGuyhQ/viewform?usp=pp_url&amp;entry.8259708=%E7%94%9F%E7%94%A3%E6%80%A7%E5%90%91%E4%B8%8A%E3%83%BB%E6%A5%AD%E5%8B%99%E8%A6%8B%E7%9B%B4%E3%81%97%E8%A8%BA%E6%96%AD&amp;embedded=true" data-code="03" aria-label="生産性向上・業務見直し診断について相談する">このメニューを相談する</a></article>
 <article class="cd" id="m04" data-targets="sme enterprise" data-target="sme"><div class="tg"><span>中小企業</span><span>大企業</span></div><h3>生成AI 業務導入スターターパック</h3><p>試しただけで止まっている生成AIを、業務で使える状態まで持っていきます。</p>
 <div class="pr"><b class="m">15万円〜30万円</b><span>期間の目安：1〜2か月</span></div>
 <details><summary>こんなときに</summary><ul><li>ChatGPTを試したが仕事では使えていない</li><li>社内で生成AI利用を始めたい</li><li>AI利用ルールを作りたい</li><li>小さく実証してから全社展開したい</li></ul></details><details><summary>実施内容とお渡しするもの</summary><ul><b>実施内容</b><li>対象業務選定</li><li>業務別AI活用アイデア整理</li><li>プロンプト作成</li><li>簡易ツール試作</li><li>社内利用ルールたたき台作成</li><li>利用者向け説明</li></ul><ul><b>お渡しするもの</b><li>AI活用候補業務一覧</li><li>業務別プロンプト集</li><li>AI利用ルール案</li><li>実証用ツールまたは試作品</li><li>社内説明資料</li></ul></details>
-<div class="sp"></div><a class="btn" href="#form" data-menu="04" aria-label="生成AI 業務導入スターターパックについて相談する">このメニューを相談する</a></article>
+<div class="sp"></div><a class="btn" href="#contact" data-menu="https://docs.google.com/forms/d/e/1FAIpQLSfDtA_0sZl2HTuXGvNE7wWldIMI2HTrCMATbBsMyTIvrGuyhQ/viewform?usp=pp_url&amp;entry.8259708=%E7%94%9F%E6%88%90AI+%E6%A5%AD%E5%8B%99%E5%B0%8E%E5%85%A5%E3%82%B9%E3%82%BF%E3%83%BC%E3%82%BF%E3%83%BC%E3%83%91%E3%83%83%E3%82%AF&amp;embedded=true" data-code="04" aria-label="生成AI 業務導入スターターパックについて相談する">このメニューを相談する</a></article>
 <article class="cd" id="m05" data-targets="municipality" data-target="municipality"><div class="tg"><span>自治体</span></div><h3>自治体政策・事業構想整理</h3><p>政策テーマを庁内で共有できる形に整理し、次年度予算化まで見据えて具体化します。</p>
 <div class="pr"><b class="m">30万円〜</b><span>期間の目安：1〜3か月</span><span>業務委託／アドバイザー／委員／謝金等の契約形態に対応します。</span></div>
 <details><summary>こんなときに</summary><ul><li>新しい政策テーマを庁内で整理したい</li><li>次年度予算化に向けて事業を具体化したい</li><li>他自治体の事例を調べたい</li><li>DXやスマートシティを地域課題につなげたい</li></ul></details><details><summary>実施内容とお渡しするもの</summary><ul><b>実施内容</b><li>担当課ヒアリング</li><li>政策・制度調査</li><li>他自治体事例調査</li><li>地域課題整理</li><li>施策案作成</li><li>ロードマップ作成</li><li>庁内説明資料作成</li></ul><ul><b>お渡しするもの</b><li>課題整理資料</li><li>先行事例調査</li><li>政策・施策案</li><li>ロードマップ</li><li>庁内説明資料</li></ul></details>
-<div class="sp"></div><a class="btn" href="#form" data-menu="05" aria-label="自治体政策・事業構想整理について相談する">このメニューを相談する</a></article>
+<div class="sp"></div><a class="btn" href="#contact" data-menu="https://docs.google.com/forms/d/e/1FAIpQLSfDtA_0sZl2HTuXGvNE7wWldIMI2HTrCMATbBsMyTIvrGuyhQ/viewform?usp=pp_url&amp;entry.8259708=%E8%87%AA%E6%B2%BB%E4%BD%93%E6%94%BF%E7%AD%96%E3%83%BB%E4%BA%8B%E6%A5%AD%E6%A7%8B%E6%83%B3%E6%95%B4%E7%90%86&amp;embedded=true" data-code="05" aria-label="自治体政策・事業構想整理について相談する">このメニューを相談する</a></article>
 <article class="cd" id="m06" data-targets="municipality" data-target="municipality"><div class="tg"><span>自治体</span></div><h3>自治体計画策定・委員会伴走</h3><p>総合計画から個別分野計画まで、策定プロセス全体に伴走します。</p>
 <div class="pr"><b class="m">個別見積</b><span>期間の目安：3か月〜1年</span></div>
 <details><summary>こんなときに</summary><ul><li>総合計画・総合戦略の策定を控えている</li><li>DX推進計画・産業振興計画を作りたい</li><li>スマートシティ・地域活性化関連の計画がある</li></ul></details><details><summary>実施内容とお渡しするもの</summary><ul><b>実施内容</b><li>計画体系整理</li><li>現状分析</li><li>データ分析</li><li>関係者ヒアリング</li><li>ワークショップ設計</li><li>委員会・審議会参加</li><li>計画案レビュー</li></ul><ul><b>お渡しするもの</b><li>案件に応じて設定します</li></ul></details>
-<div class="sp"></div><a class="btn" href="#form" data-menu="06" aria-label="自治体計画策定・委員会伴走について相談する">このメニューを相談する</a></article>
+<div class="sp"></div><a class="btn" href="#contact" data-menu="https://docs.google.com/forms/d/e/1FAIpQLSfDtA_0sZl2HTuXGvNE7wWldIMI2HTrCMATbBsMyTIvrGuyhQ/viewform?usp=pp_url&amp;entry.8259708=%E8%87%AA%E6%B2%BB%E4%BD%93%E8%A8%88%E7%94%BB%E7%AD%96%E5%AE%9A%E3%83%BB%E5%A7%94%E5%93%A1%E4%BC%9A%E4%BC%B4%E8%B5%B0&amp;embedded=true" data-code="06" aria-label="自治体計画策定・委員会伴走について相談する">このメニューを相談する</a></article>
 <article class="cd" id="m07" data-targets="enterprise municipality" data-target="enterprise"><div class="tg"><span>大企業</span><span>自治体</span></div><h3>官民共創・自治体連携プロジェクト伴走</h3><p>自治体側の意思決定の作法を踏まえ、PoCで終わらせない進め方を設計します。</p>
 <div class="pr"><b class="m">月額15万円〜</b><span>期間の目安：2〜6か月</span><span>NDA締結に対応します。</span></div>
 <details><summary>こんなときに</summary><ul><li>自社サービスを自治体で実証したい</li><li>自治体との接点がない</li><li>PoCで終わらず事業化したい</li><li>自治体特有の意思決定が分からない</li></ul></details><details><summary>実施内容とお渡しするもの</summary><ul><b>実施内容</b><li>自社サービス・技術整理</li><li>自治体ニーズとの接続</li><li>対象自治体候補整理</li><li>提案ストーリー作成</li><li>実証計画設計</li><li>関係者調整</li><li>社内・自治体双方の会議支援</li></ul><ul><b>お渡しするもの</b><li>自治体向け提案資料</li><li>実証計画</li><li>ステークホルダー整理</li><li>事業化ロードマップ</li></ul></details>
-<div class="sp"></div><a class="btn" href="#form" data-menu="07" aria-label="官民共創・自治体連携プロジェクト伴走について相談する">このメニューを相談する</a></article>
+<div class="sp"></div><a class="btn" href="#contact" data-menu="https://docs.google.com/forms/d/e/1FAIpQLSfDtA_0sZl2HTuXGvNE7wWldIMI2HTrCMATbBsMyTIvrGuyhQ/viewform?usp=pp_url&amp;entry.8259708=%E5%AE%98%E6%B0%91%E5%85%B1%E5%89%B5%E3%83%BB%E8%87%AA%E6%B2%BB%E4%BD%93%E9%80%A3%E6%90%BA%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E4%BC%B4%E8%B5%B0&amp;embedded=true" data-code="07" aria-label="官民共創・自治体連携プロジェクト伴走について相談する">このメニューを相談する</a></article>
 <article class="cd" id="m08" data-targets="municipality support" data-target="municipality"><div class="tg"><span>自治体</span><span>支援機関</span></div><h3>地域企業・産業調査</h3><p>支援策の根拠になる地域企業の実態を、統計とヒアリングの両面から整理します。</p>
 <div class="pr"><b class="m">30万円〜</b><span>期間の目安：1〜3か月</span></div>
 <details><summary>こんなときに</summary><ul><li>地域企業の現状を把握したい</li><li>支援策の根拠を作りたい</li><li>地域産業の課題を整理したい</li></ul></details><details><summary>実施内容とお渡しするもの</summary><ul><b>実施内容</b><li>統計分析</li><li>既存資料調査</li><li>企業ヒアリング</li><li>地域経済構造分析</li><li>課題整理</li><li>支援策提案</li></ul><ul><b>お渡しするもの</b><li>地域企業・産業分析レポート</li><li>課題構造図</li><li>支援策候補</li><li>説明用スライド</li></ul></details>
-<div class="sp"></div><a class="btn" href="#form" data-menu="08" aria-label="地域企業・産業調査について相談する">このメニューを相談する</a></article>
+<div class="sp"></div><a class="btn" href="#contact" data-menu="https://docs.google.com/forms/d/e/1FAIpQLSfDtA_0sZl2HTuXGvNE7wWldIMI2HTrCMATbBsMyTIvrGuyhQ/viewform?usp=pp_url&amp;entry.8259708=%E5%9C%B0%E5%9F%9F%E4%BC%81%E6%A5%AD%E3%83%BB%E7%94%A3%E6%A5%AD%E8%AA%BF%E6%9F%BB&amp;embedded=true" data-code="08" aria-label="地域企業・産業調査について相談する">このメニューを相談する</a></article>
 <article class="cd" id="m09" data-targets="support training" data-target="support"><div class="tg"><span>支援機関</span><span>研修</span></div><h3>支援機関向け 経営指導員AI活用研修</h3><p>研修で終わらせず、個社支援の現場で使えるところまで設計できます。</p>
 <div class="pr"><b class="m">10万円〜</b><span>期間の目安：90分〜半日</span><span>交通費等は別途申し受けます。</span></div>
 <details><summary>こんなときに</summary><ul><li>経営指導員の支援力を底上げしたい</li><li>生成AIを支援業務に取り入れたい</li><li>研修後の実践までつなげたい</li></ul></details><details><summary>実施内容とお渡しするもの</summary><ul><b>実施内容</b><li>経営支援に使う生成AI</li><li>ヒアリング内容の整理</li><li>経営分析</li><li>提案書作成</li><li>支援記録整理</li><li>中小企業へのAI導入支援</li></ul><ul><b>お渡しするもの</b><li>研修資料・演習教材</li><li>支援業務別プロンプト集</li></ul></details>
-<div class="sp"></div><a class="btn" href="#form" data-menu="09" aria-label="支援機関向け 経営指導員AI活用研修について相談する">このメニューを相談する</a></article>
+<div class="sp"></div><a class="btn" href="#contact" data-menu="https://docs.google.com/forms/d/e/1FAIpQLSfDtA_0sZl2HTuXGvNE7wWldIMI2HTrCMATbBsMyTIvrGuyhQ/viewform?usp=pp_url&amp;entry.8259708=%E6%94%AF%E6%8F%B4%E6%A9%9F%E9%96%A2%E5%90%91%E3%81%91+%E7%B5%8C%E5%96%B6%E6%8C%87%E5%B0%8E%E5%93%A1AI%E6%B4%BB%E7%94%A8%E7%A0%94%E4%BF%AE&amp;embedded=true" data-code="09" aria-label="支援機関向け 経営指導員AI活用研修について相談する">このメニューを相談する</a></article>
 <article class="cd" id="m10" data-targets="municipality training" data-target="municipality"><div class="tg"><span>自治体</span><span>研修</span></div><h3>自治体職員向け DX・AI業務改革研修</h3><p>自部署の改善テーマを持ち帰れる、演習中心の構成にできます。</p>
 <div class="pr"><b class="m">10万円〜</b><span>期間の目安：2時間〜半日</span></div>
 <details><summary>こんなときに</summary><ul><li>職員のAIリテラシーを高めたい</li><li>行政業務での使いどころを知りたい</li><li>研修を業務改善につなげたい</li></ul></details><details><summary>実施内容とお渡しするもの</summary><ul><b>実施内容</b><li>生成AI基礎</li><li>行政業務への適用</li><li>プロンプト演習</li><li>業務改善ワーク</li><li>AI利用時の注意点</li><li>自部署の改善テーマ作成</li></ul><ul><b>お渡しするもの</b><li>研修資料・演習ワークシート</li><li>改善テーマ一覧</li></ul></details>
-<div class="sp"></div><a class="btn" href="#form" data-menu="10" aria-label="自治体職員向け DX・AI業務改革研修について相談する">このメニューを相談する</a></article>
+<div class="sp"></div><a class="btn" href="#contact" data-menu="https://docs.google.com/forms/d/e/1FAIpQLSfDtA_0sZl2HTuXGvNE7wWldIMI2HTrCMATbBsMyTIvrGuyhQ/viewform?usp=pp_url&amp;entry.8259708=%E8%87%AA%E6%B2%BB%E4%BD%93%E8%81%B7%E5%93%A1%E5%90%91%E3%81%91+DX%E3%83%BBAI%E6%A5%AD%E5%8B%99%E6%94%B9%E9%9D%A9%E7%A0%94%E4%BF%AE&amp;embedded=true" data-code="10" aria-label="自治体職員向け DX・AI業務改革研修について相談する">このメニューを相談する</a></article>
 <article class="cd" id="m11" data-targets="sme training" data-target="sme"><div class="tg"><span>中小企業</span><span>研修</span></div><h3>経営者向け生成AI研修</h3><p>初心者向け。その場で経営者自身が手を動かし、使える実感を持ち帰ります。</p>
 <div class="pr"><b class="m">8万円〜</b><span>期間の目安：90分〜3時間</span></div>
 <details><summary>こんなときに</summary><ul><li>経営者・幹部にまず触ってもらいたい</li><li>難しい話ではなく実務での使い方を知りたい</li></ul></details><details><summary>実施内容とお渡しするもの</summary><ul><b>実施内容</b><li>経営相談</li><li>企画</li><li>マーケティング</li><li>文書作成</li><li>情報整理</li></ul><ul><b>お渡しするもの</b><li>研修資料</li><li>経営者向けプロンプト例</li></ul></details>
-<div class="sp"></div><a class="btn" href="#form" data-menu="11" aria-label="経営者向け生成AI研修について相談する">このメニューを相談する</a></article>
+<div class="sp"></div><a class="btn" href="#contact" data-menu="https://docs.google.com/forms/d/e/1FAIpQLSfDtA_0sZl2HTuXGvNE7wWldIMI2HTrCMATbBsMyTIvrGuyhQ/viewform?usp=pp_url&amp;entry.8259708=%E7%B5%8C%E5%96%B6%E8%80%85%E5%90%91%E3%81%91%E7%94%9F%E6%88%90AI%E7%A0%94%E4%BF%AE&amp;embedded=true" data-code="11" aria-label="経営者向け生成AI研修について相談する">このメニューを相談する</a></article>
 <article class="cd" id="m12" data-targets="municipality enterprise support training" data-target="municipality"><div class="tg"><span>自治体</span><span>大企業</span><span>支援機関</span><span>研修</span></div><h3>会議・ワークショップ設計／ファシリテーション</h3><p>議論を発散させたうえで、次のアクションまで着地させます。</p>
 <div class="pr"><b class="m">10万円〜</b><span>期間の目安：単発〜複数回</span></div>
 <details><summary>こんなときに</summary><ul><li>参加者は多いが話がまとまらない</li><li>部門横断で方向性を決めたい</li><li>住民や企業との対話を行いたい</li><li>新規事業アイデアを整理したい</li></ul></details><details><summary>実施内容とお渡しするもの</summary><ul><b>実施内容</b><li>会議設計</li><li>事前ヒアリング</li><li>ワークシート作成</li><li>当日ファシリテーション</li><li>結果整理</li></ul><ul><b>お渡しするもの</b><li>会議設計書</li><li>ワークシート</li><li>議論結果整理</li><li>次のアクション一覧</li></ul></details>
-<div class="sp"></div><a class="btn" href="#form" data-menu="12" aria-label="会議・ワークショップ設計／ファシリテーションについて相談する">このメニューを相談する</a></article>
+<div class="sp"></div><a class="btn" href="#contact" data-menu="https://docs.google.com/forms/d/e/1FAIpQLSfDtA_0sZl2HTuXGvNE7wWldIMI2HTrCMATbBsMyTIvrGuyhQ/viewform?usp=pp_url&amp;entry.8259708=%E4%BC%9A%E8%AD%B0%E3%83%BB%E3%83%AF%E3%83%BC%E3%82%AF%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97%E8%A8%AD%E8%A8%88%EF%BC%8F%E3%83%95%E3%82%A1%E3%82%B7%E3%83%AA%E3%83%86%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3&amp;embedded=true" data-code="12" aria-label="会議・ワークショップ設計／ファシリテーションについて相談する">このメニューを相談する</a></article>
 </div></div></section>
 <section class="band" id="free-entry"><div class="in"><h2>まずは無料・低額で相談できる入り口があります</h2><p class="lead hd">中小企業の経営者の方は、次の制度を入口にご利用いただけます。どれが使えるかは、短いヒアリングで整理します。</p><div class="gr"><article class="cd"><h3><a href="https://fukushima-yorozu.go.jp/productivity" target="_blank" rel="noopener">よろず支援拠点 生産性向上支援センター</a></h3><p>福島県内の中小企業向け。初回相談は無料。現場の生産性向上・業務改善を伴走支援。</p></article><article class="cd"><h3><a href="https://www.ninteishien.go.jp/NSK_CertificationArea" target="_blank" rel="noopener">経営革新等認定支援機関</a></h3><p>経営改善計画の策定支援。補助金・制度活用の要件整理に対応。認定支援機関検索から相談先を探せます。</p></article><article class="cd"><h3><a href="https://www.smrj.go.jp/regional_hq/tohoku/sme/consulting/index.html" target="_blank" rel="noopener">中小機構 中小企業アドバイザー</a></h3><p>派遣・紹介経由の支援。事業者負担が軽減されるケースがあります。東北本部（福島県含む）で無料相談を受け付けています。</p></article></div>
 <div class="npo"><h3>NPO・地域活動向けの支援</h3><p>地域のNPO、市民団体、自治会活動向けに、無償または減額の相談枠を設けています。助成金の整理、会計・組織運営の見直し、住民の合意形成の場づくり、デジタル活用の試行などに対応します。まずはお気軽にご相談ください。</p></div></div></div></section>
@@ -131,65 +129,15 @@ footer{background:var(--deep);color:#fff;padding:32px max(5vw,20px) 40px;font-si
 <section class="band" id="flow"><div class="in"><h2>発注までの流れ</h2><ol class="fl"><li><b>お問い合わせ</b><span>フォームから相談概要を送付いただきます。</span></li><li><b>初回ヒアリング</b><span>30〜60分程度。オンライン対応可。</span></li><li><b>支援内容の整理</b><span>課題、成果物、期間、役割分担を整理します。</span></li><li><b>お見積り・契約</b><span>見積書、仕様、契約方法を確認します。NDA対応可。</span></li><li><b>支援開始</b><span>調査、ヒアリング、会議、資料作成等を開始します。</span></li></ol><p class="nb">相談したら必ず契約しなければならない、ということはありません。</p></div></section>
 <section class="band" id="conditions"><div class="in"><h2>発注条件早見表</h2><p class="lead">社内で稟議・起案いただく際の確認用にご利用ください。</p><dl class="co"><div><dt>法人・個人</dt><dd>どちらも対応</dd></div><div><dt>自治体との業務委託</dt><dd>対応</dd></div><div><dt>委員・アドバイザー</dt><dd>対応</dd></div><div><dt>研修講師</dt><dd>対応</dd></div><div><dt>オンライン</dt><dd>全国対応</dd></div><div><dt>現地訪問</dt><dd>内容に応じ対応</dd></div><div><dt>NDA</dt><dd>対応</dd></div><div><dt>見積書</dt><dd>発行可能</dd></div><div><dt>請求書</dt><dd>発行可能</dd></div><div><dt>複数月契約</dt><dd>対応</dd></div><div><dt>スポット契約</dt><dd>対応</dd></div><div><dt>再委託・チーム参画</dt><dd>内容に応じ相談</dd></div></dl></div></section>
 <section class="band" id="contact"><div class="in fw"><div><h2>ご相談フォーム</h2><p class="lead">何を頼めばよいか、決まっていなくても大丈夫です。オンラインの初回ヒアリングは無料です。相談したら必ず契約、ということもありません。</p></div>
-<form id="form" action="https://docs.google.com/forms/d/e/1FAIpQLSdJqaYQYWV0wh7mHLTZ2-Ww2pL1JFcPhEK7YK6m4NC5vUr8wQ/viewform" method="GET" target="_blank" data-gform data-msg="entry.1779403293" data-kind-entry="entry.1430015276" data-kind="経営支援・アドバイスについて"><input type="hidden" name="usp" value="pp_url">
-<div class="w"><label for="menu-sel">ご相談のメニュー<i>必須</i></label><select id="menu-sel" data-q="ご相談のメニュー" required><option value="">選択してください</option><option value="まだ決まっていない" data-code="00">まだ決まっていない・相談しながら決めたい</option><option value="スポット壁打ち・セカンドオピニオン" data-code="13" data-price="3万円〜5万円" data-period="60〜90分／単発" data-hint="・まず専門家の意見を聞きたい
-・提案書を第三者に見てほしい
-・プロジェクトの方向性を確認したい">スポット壁打ち・セカンドオピニオン</option><option value="経営・事業構想 2週間整理パック" data-code="01" data-price="20万円〜30万円" data-period="2週間〜1か月" data-hint="・新規事業のアイデアはあるが整理できていない
-・社長や責任者の頭の中に構想はある
-・幹部や社内に説明できる資料がない">経営・事業構想 2週間整理パック</option><option value="経営改善・数値計画伴走" data-code="02" data-price="月額5万円〜15万円程度" data-period="3〜6か月" data-hint="・利益や資金繰りに不安がある
-・金融機関へ説明できる計画を作りたい
-・経営改善計画を作っただけで終わらせたくない">経営改善・数値計画伴走</option><option value="生産性向上・業務見直し診断" data-code="03" data-price="15万円〜" data-period="1〜2か月" data-hint="・忙しいのに利益が増えない
-・人手不足が続いている
-・特定の社員に業務が集中している">生産性向上・業務見直し診断</option><option value="生成AI 業務導入スターターパック" data-code="04" data-price="15万円〜30万円" data-period="1〜2か月" data-hint="・ChatGPTを試したが仕事では使えていない
-・社内で生成AI利用を始めたい
-・AI利用ルールを作りたい">生成AI 業務導入スターターパック</option><option value="自治体政策・事業構想整理" data-code="05" data-price="30万円〜" data-period="1〜3か月" data-hint="・新しい政策テーマを庁内で整理したい
-・次年度予算化に向けて事業を具体化したい
-・他自治体の事例を調べたい">自治体政策・事業構想整理</option><option value="自治体計画策定・委員会伴走" data-code="06" data-price="個別見積" data-period="3か月〜1年" data-hint="・総合計画・総合戦略の策定を控えている
-・DX推進計画・産業振興計画を作りたい
-・スマートシティ・地域活性化関連の計画がある">自治体計画策定・委員会伴走</option><option value="官民共創・自治体連携プロジェクト伴走" data-code="07" data-price="月額15万円〜" data-period="2〜6か月" data-hint="・自社サービスを自治体で実証したい
-・自治体との接点がない
-・PoCで終わらず事業化したい">官民共創・自治体連携プロジェクト伴走</option><option value="地域企業・産業調査" data-code="08" data-price="30万円〜" data-period="1〜3か月" data-hint="・地域企業の現状を把握したい
-・支援策の根拠を作りたい
-・地域産業の課題を整理したい">地域企業・産業調査</option><option value="支援機関向け 経営指導員AI活用研修" data-kind="講演・セミナーの依頼について" data-code="09" data-price="10万円〜" data-period="90分〜半日" data-hint="・経営指導員の支援力を底上げしたい
-・生成AIを支援業務に取り入れたい
-・研修後の実践までつなげたい">支援機関向け 経営指導員AI活用研修</option><option value="自治体職員向け DX・AI業務改革研修" data-kind="講演・セミナーの依頼について" data-code="10" data-price="10万円〜" data-period="2時間〜半日" data-hint="・職員のAIリテラシーを高めたい
-・行政業務での使いどころを知りたい
-・研修を業務改善につなげたい">自治体職員向け DX・AI業務改革研修</option><option value="経営者向け生成AI研修" data-kind="講演・セミナーの依頼について" data-code="11" data-price="8万円〜" data-period="90分〜3時間" data-hint="・経営者・幹部にまず触ってもらいたい
-・難しい話ではなく実務での使い方を知りたい">経営者向け生成AI研修</option><option value="会議・ワークショップ設計／ファシリテーション" data-kind="講演・セミナーの依頼について" data-code="12" data-price="10万円〜" data-period="単発〜複数回" data-hint="・参加者は多いが話がまとまらない
-・部門横断で方向性を決めたい
-・住民や企業との対話を行いたい">会議・ワークショップ設計／ファシリテーション</option><option value="その他" data-code="99">その他・複数を組み合わせたい</option></select></div>
-<div class="w sel" id="sel" aria-live="polite" hidden></div>
-<div><label for="s1">ご所属</label><select id="s1" data-q="ご所属"><option value="">選択してください</option><option>自治体</option><option>国・公共機関</option><option>大企業</option><option>中小企業</option><option>商工会・商工会議所</option><option>金融機関</option><option>その他支援機関</option><option>NPO・市民団体</option><option>その他</option></select></div><div><label for="s2">希望時期</label><select id="s2" data-q="希望時期"><option value="">選択してください</option><option>すぐに相談したい</option><option>1か月以内</option><option>3か月以内</option><option>半年以内</option><option>情報収集中</option></select></div><div><label for="s3">予算感</label><select id="s3" data-q="予算感"><option value="">選択してください</option><option>10万円未満</option><option>10〜30万円</option><option>30〜100万円</option><option>100万円以上</option><option>未定</option></select></div>
-<div class="w"><label for="f-msg">ご相談内容<i>必須</i></label><textarea id="f-msg" name="entry.1779403293" maxlength="600" required placeholder="現在の状況、解決したいことなど"></textarea><small>まだ整理できていなくても、そのままお書きください。（600字まで。長くなるときは次の画面で書き足せます）</small></div>
-<div class="w"><button class="btn" type="submit">お名前・ご連絡先の入力へ進む</button><small>次の画面（Googleフォーム）で、お名前とご連絡先を入力して「送信」を押すと完了です。</small><p class="st" role="status" data-status hidden></p></div></form></div></section>
-<script>
-document.querySelectorAll("form[data-gform]").forEach(function (f) {
-  // 選んだ項目を相談内容の先頭にまとめて、Googleフォームの1つの欄に渡す
-  f.addEventListener("formdata", function (ev) {
-    var head = "", kind = f.dataset.kind;
-    f.querySelectorAll("[data-q]").forEach(function (s) {
-      if (s.value) head += "【" + s.dataset.q + "】" + s.value + "\n";
-      var o = s.selectedOptions[0];
-      if (o && o.dataset.kind) kind = o.dataset.kind;
-    });
-    ev.formData.set(f.dataset.msg, head + "\n" + f.querySelector("textarea").value);
-    ev.formData.set(f.dataset.kindEntry, kind);
-  });
-  f.addEventListener("submit", function () {
-    var p = f.querySelector("[data-status]");
-    p.hidden = false;
-    p.textContent = "Googleフォームを別の画面で開きました。お名前とご連絡先を入力して「送信」を押すと完了です。";
-  });
-});
-</script>
+<div class="gf"><iframe id="form" src="https://docs.google.com/forms/d/e/1FAIpQLSfDtA_0sZl2HTuXGvNE7wWldIMI2HTrCMATbBsMyTIvrGuyhQ/viewform?usp=pp_url&amp;embedded=true" title="ご相談フォーム（Googleフォーム）" loading="lazy"></iframe>
+<p>うまく表示されないときは、<a href="https://docs.google.com/forms/d/e/1FAIpQLSfDtA_0sZl2HTuXGvNE7wWldIMI2HTrCMATbBsMyTIvrGuyhQ/viewform?usp=pp_url" target="_blank" rel="noopener">フォームを別の画面で開く</a>こともできます。</p></div></div></section>
 <script>{
-const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],sel=$('#menu-sel'),box=$('#sel'),msg=$('#f-msg'),ph=msg.placeholder;
-const bs=all('.fb button'),cs=all('#menu .cd');
+const all=s=>[...document.querySelectorAll(s)],bs=all('.fb button'),cs=all('#menu .cd');
 for(const b of bs)b.addEventListener('click',()=>{for(const x of bs)x.setAttribute('aria-pressed',x===b);for(const c of cs)c.hidden=b.dataset.filter!=='all'&&!c.dataset.targets.split(' ').includes(b.dataset.filter)});
-const upd=()=>{const o=sel.selectedOptions[0],d=o.dataset;box.hidden=!d.price;box.replaceChildren();if(d.price){const b=document.createElement('b');b.textContent=o.value;box.append(b,'料金の目安：'+d.price+'　期間の目安：'+d.period)}msg.placeholder=d.hint?'たとえば、こんなことからお書きください\n'+d.hint:ph};
-const pick=c=>{const o=[...sel.options].find(o=>o.dataset.code===c);if(o){sel.value=o.value;upd()}};
-sel.addEventListener('change',upd);for(const a of all('[data-menu]'))a.addEventListener('click',()=>pick(a.dataset.menu));
-const q=new URLSearchParams(location.search);if(q.get('menu'))pick(q.get('menu'));else upd();
+// 選んだメニューが入った状態のフォームに差し替える（戻るボタンの履歴を増やさないよう、枠ごと取り替える）
+const pick=a=>{const f=document.getElementById('form');if(f.src===a.dataset.menu)return;const n=f.cloneNode();n.src=a.dataset.menu;n.loading='eager';f.replaceWith(n)};
+for(const a of all('[data-menu]'))a.addEventListener('click',()=>pick(a));
+const q=new URLSearchParams(location.search).get('menu'),t=q&&all('[data-menu]').find(a=>a.dataset.code===q);if(t)pick(t);
 }</script>
 <!-- PRICE:END -->
 </main>
