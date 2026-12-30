@@ -906,7 +906,7 @@ const q=new URLSearchParams(location.search);if(q.get('menu'))pick(q.get('menu')
 
 
 def build_read_html(d):
-    """トップページの「執筆・論文」と「取材・note」。新しい順に、profile.yaml の全件を載せる。"""
+    """トップページの「執筆・論文」と「取材・出演」。新しい順に、profile.yaml の全件を載せる。"""
     e = html.escape
 
     def when(it):
@@ -944,10 +944,8 @@ def build_read_html(d):
         else:
             parts = "　".join(f'<a href="{e(it["url"])}">{e(n)}</a>' for n, it in its)
             media += f"<li><span>{e(head(name, its[0][1]))}</span>{e(title)}<br>{parts}</li>"
-    for n in d.get("featured_notes", []):
-        media += li("note", n["title"], n["url"])
     return (f"<div><h3>執筆・論文</h3><ul>{writings}</ul></div>\n"
-            f"<div><h3>取材・出演・note</h3><ul>{media}</ul></div>")
+            f"<div><h3>取材・出演</h3><ul>{media}</ul></div>")
 
 
 def update_block(path, mark, body):
