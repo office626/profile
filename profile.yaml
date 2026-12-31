@@ -562,6 +562,11 @@ featured_notes:
 media_coverage:
   intro: "同一人物（土屋俊博）に関する、過去のメディア掲載・インタビュー・取材記事の一覧です。"
   items:
+    - date: "2026年9月"
+      media: "企業診断ニュース"
+      title: "「直撃 プロコンライフ！」（第162回）インタビュー"
+      url: "https://shindannews.jp/books/2026/09/index.html#target/page_no=22"
+      note: "日本中小企業診断士協会連合会の会報の2026年9月号、連載インタビューにゲストとして登場（22〜25ページ）"
     - date: "2026年3月"
       media: "wisdom（NEC）"
       title: "「地域×教育×大企業」でワクワクする未来を創造したい ～中学生がつくった“加太PRゲーム”が地域再生の小さな火を灯す～"
