@@ -1058,6 +1058,13 @@
       "layers": [
         "jichi"
       ]
+    },
+    {
+      "since": "",
+      "name": "シティプロモーションアワード 実行委員",
+      "layers": [
+        "jichi"
+      ]
     }
   ],
   "credentials": [
@@ -1073,7 +1080,7 @@
           "url": "https://www.ninteishien.go.jp/NSK_CertificationArea"
         },
         {
-          "label": "独立行政法人 中小企業基盤整備機構　中小企業アドバイザー（経営支援）（2024年4月〜）",
+          "label": "独立行政法人中小企業基盤整備機構認定　中小企業アドバイザー（経営支援）（2024年4月〜）",
           "url": "https://www.smrj.go.jp/regional_hq/tohoku/sme/consulting/index.html"
         },
         {

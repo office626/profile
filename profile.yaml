@@ -713,6 +713,9 @@ affiliations:
   - since: "2017年〜"
     name: "「シビックパワーバトル」事務局（シビックパワーアライアンス実行委員会）"
     layers: [jichi]
+  - since: ""
+    name: "シティプロモーションアワード 実行委員"
+    layers: [jichi]
 
 credentials:
   - group: "業務関連資格・認定"
@@ -721,7 +724,7 @@ credentials:
         url: "https://www.chusho.meti.go.jp/shindanshi/index.html"
       - label: "認定経営革新等支援機関（2026年2月〜）"
         url: "https://www.ninteishien.go.jp/NSK_CertificationArea"
-      - label: "独立行政法人 中小企業基盤整備機構　中小企業アドバイザー（経営支援）（2024年4月〜）"
+      - label: "独立行政法人中小企業基盤整備機構認定　中小企業アドバイザー（経営支援）（2024年4月〜）"
         url: "https://www.smrj.go.jp/regional_hq/tohoku/sme/consulting/index.html"
       - label: "一般社団法人日本GR協会認定　官民連携エキスパート"
         logo: "gr-expert.png"
