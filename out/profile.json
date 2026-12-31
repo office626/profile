@@ -758,7 +758,7 @@
         "body": "福島県内の中小企業向け。初回相談は無料。現場の生産性向上・業務改善を伴走支援。"
       },
       {
-        "title": "経営革新等認定支援機関",
+        "title": "認定経営革新等支援機関",
         "url": "https://www.ninteishien.go.jp/NSK_CertificationArea",
         "body": "経営改善計画の策定支援。補助金・制度活用の要件整理に対応。認定支援機関検索から相談先を探せます。"
       },
@@ -1069,11 +1069,11 @@
           "url": "https://www.chusho.meti.go.jp/shindanshi/index.html"
         },
         {
-          "label": "経済産業省 経営革新等認定支援機関（2026年2月〜）",
+          "label": "認定経営革新等支援機関（2026年2月〜）",
           "url": "https://www.ninteishien.go.jp/NSK_CertificationArea"
         },
         {
-          "label": "独立行政法人 中小企業基盤整備機構　中小企業アドバイザー［経営支援］（2024年4月〜）",
+          "label": "独立行政法人 中小企業基盤整備機構　中小企業アドバイザー（経営支援）（2024年4月〜）",
           "url": "https://www.smrj.go.jp/regional_hq/tohoku/sme/consulting/index.html"
         },
         {
@@ -1086,7 +1086,7 @@
           "url": "https://www.soumu.go.jp/iken/management/index.html"
         },
         {
-          "label": "JDLA Deep Learning for GENERAL 2025#3 検定合格（G検定）",
+          "label": "一般社団法人日本ディープラーニング協会（JDLA）　G検定（ジェネラリスト検定）2025年第3回 合格",
           "url": "https://www.jdla.org/certificate/general/"
         },
         {
@@ -1098,18 +1098,18 @@
           "url": "https://www.joho-gakushu.or.jp/piip/"
         },
         {
-          "label": "AXエバンジェリスト認定"
+          "label": "AXエバンジェリスト（東京大学「AXエバンジェリスト講座2026」修了）"
         },
         {
           "label": "GX検定 ベーシック",
           "url": "https://green-transformation.jp/gx_certification/basic/"
         },
         {
-          "label": "ファイナンシャル・プランニング技能士 3級（日本FP協会）",
+          "label": "3級ファイナンシャル・プランニング技能士",
           "url": "https://www.jafp.or.jp/exam/about/"
         },
         {
-          "label": "デジタル庁 well-being指標活用ファシリテーター認定講座 修了（第1期）",
+          "label": "デジタル庁 Well-Being指標活用ファシリテーター養成講座 修了（第1期）",
           "url": "https://www.digital.go.jp/policies/digital_garden_city_nation/well-being"
         },
         {
@@ -1170,7 +1170,7 @@
           "url": "https://www.mlit.go.jp/kotsu/kokukyokanri_singai/kanko/ryokogyo.html"
         },
         {
-          "label": "千葉マイスター認定（第1期）"
+          "label": "千葉マイスター検定 合格（第1回）"
         },
         {
           "label": "第二級海技士（小型船舶）",
@@ -1221,7 +1221,7 @@
         "chusho"
       ],
       "body": "決算書の分析から、金融機関に提出できる経営改善計画・資金繰り表・数値計画までを作成し、月次モニタリングまで伴走します。製造・卸売・サービスなど従業員5〜50名規模の支援実績があります。標準的には月1回訪問・6か月程度の伴走です。",
-      "proof": "中小企業診断士／経営革新等認定支援機関／よろず支援拠点サポーター"
+      "proof": "中小企業診断士／認定経営革新等支援機関／よろず支援拠点サポーター"
     },
     {
       "title": "生産性向上・業務改革の現場支援",
@@ -1239,7 +1239,7 @@
         "jichi"
       ],
       "body": "勉強会で終わらせず、業務で動くものを一緒に作るところまで。生成AIの業務適用、社内ルール整備、小さな内製ツールの試作に対応します。",
-      "proof": "JDLA Deep Learning for GENERAL 合格／総務省 財務・会計DXアドバイザー"
+      "proof": "G検定（ジェネラリスト検定）合格／総務省 財務・会計DXアドバイザー"
     },
     {
       "title": "研修・講演・ワークショップの設計と登壇",
